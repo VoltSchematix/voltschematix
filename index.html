@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-j0HWfo/pLOLSvTUV0IO4N69ZFT9iv9EioEoTN1QORuk=' 'sha256-V4Rbfc5613AfUAPgWQlemMeTKh1xzzNu/IBfNkYQIz8=' 'sha256-F2C8OQlxS6DNu7JDjJ6EOHxJ7xnFGv4MwPu6MeNCx0o=' 'sha256-bW6i9dcZ8Eez1NJeX8JGBAb8sa1gzp7+zbJ80AfxaPo=' 'sha256-yoPKR/J95GY2xs754G+2RFwY0o+/0K8SyQLFO2PvP3U=' 'sha256-KcwozC3ts+MLaXRmVKMABLRCdDKMXC63hIZrYTf+BoQ=' 'sha256-SoIfOWMwGYG37FzExZ8CZaytaIAA38YzIjdA1lp/tkY=' 'sha256-bspeGqPHb6sY1jTy/ly0lfYVDff67XB377HzPI7Z+lM=' 'sha256-qhj3oc3VPsADTZ78EPBy8ENcRAL3mx8aqms2eEyKX54=' 'sha256-QySUQNUjzJkaoIjn99hyOub42pJ8XvhJCqExvxm7Mnw=' 'sha256-0NAqfx3u/gf/HtBj/SEBIhU8quz/tJV2GdlAw6gcwD0=' 'sha256-BbfHABUlxLwO1HRQbCiWK6sSP1rs+f45dQ1tr0lixlk=' 'sha256-I+eEw8iltjchdh2uOvbtjz7so1lFO/vy3QJDe17xSvo=' 'sha256-We/5XLjP170r88mqFu4+ob1dkW+LN7aV3QWoW+hN8tQ=' 'sha256-5lUfzcMvCdaFOyxRJtGNAdlEfg2mGKQaEevu4PbCDVQ=' 'sha256-xKeCl5Z0S6OD+qgdsBTlJwol/1+zeLDzd6jUTMwKGmE=' 'sha256-heihdMaDVyPIg91LYscx1MsESppCcteWp0siZXDQIsI='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src data: blob: https://voltschematix.github.io/voltschematix/versie.txt; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><title>VoltSchematix</title></head><body>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-j0HWfo/pLOLSvTUV0IO4N69ZFT9iv9EioEoTN1QORuk=' 'sha256-MxGMplZbOc8EnX5wdy/P5+IYUBRO/dLYiL0RqxTnxf8=' 'sha256-XE/C+ZqoMPE8nP7U+zmhlO5bJIAS5zZCbFqj2A9F+X4=' 'sha256-k+hpC5uZLLXGgOpQheC1F/QMYxtvtUg7j7aBQxc4+zs=' 'sha256-yoPKR/J95GY2xs754G+2RFwY0o+/0K8SyQLFO2PvP3U=' 'sha256-KcwozC3ts+MLaXRmVKMABLRCdDKMXC63hIZrYTf+BoQ=' 'sha256-SoIfOWMwGYG37FzExZ8CZaytaIAA38YzIjdA1lp/tkY=' 'sha256-bspeGqPHb6sY1jTy/ly0lfYVDff67XB377HzPI7Z+lM=' 'sha256-qhj3oc3VPsADTZ78EPBy8ENcRAL3mx8aqms2eEyKX54=' 'sha256-QySUQNUjzJkaoIjn99hyOub42pJ8XvhJCqExvxm7Mnw=' 'sha256-0NAqfx3u/gf/HtBj/SEBIhU8quz/tJV2GdlAw6gcwD0=' 'sha256-BbfHABUlxLwO1HRQbCiWK6sSP1rs+f45dQ1tr0lixlk=' 'sha256-I+eEw8iltjchdh2uOvbtjz7so1lFO/vy3QJDe17xSvo=' 'sha256-We/5XLjP170r88mqFu4+ob1dkW+LN7aV3QWoW+hN8tQ=' 'sha256-5lUfzcMvCdaFOyxRJtGNAdlEfg2mGKQaEevu4PbCDVQ=' 'sha256-xKeCl5Z0S6OD+qgdsBTlJwol/1+zeLDzd6jUTMwKGmE=' 'sha256-heihdMaDVyPIg91LYscx1MsESppCcteWp0siZXDQIsI='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src data: blob: https://voltschematix.github.io/voltschematix/versie.txt; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><title>VoltSchematix</title></head><body>
 <script>
 /* ===== gedeelde hulpfuncties voor alle onderdelen van het programma ===== */
 /* veilige HTML/SVG in de pagina zetten: alles wordt eerst in een inert sjabloon opgebouwd; scripts, frames, ingebedde objecten,
@@ -1809,7 +1809,10 @@ function spanOf(n){if(/1P\+N/.test(n))return '230V + N ~ 50Hz';if(/3N/.test(n))r
 function spanning(){return spanOf(dv('p_net'))}
 let TB_NETMAP={};
 let TB_BORDS=[];
-function titleBlock(x,y,w,pg,np,title,bord,scr){
+/* titelhoek op het blad: 35% groter dan vroeger (tekst ±2,7 mm op A4), zodat ze goed leesbaar is; alle bladen gebruiken AEP_TB */
+const TBK=1.35;window.AEP_TB={w:640*TBK,h:84*TBK};
+function titleBlock(x,y,w,pg,np,title,bord,scr){const r=titleBlock0(0,0,w/TBK,pg,np,title,bord,scr);return {s:`<g transform="translate(${x} ${y}) scale(${TBK})">${r.s}</g>`,h:r.h*TBK}}
+function titleBlock0(x,y,w,pg,np,title,bord,scr){
   const vis=Object.assign({},store.get('aep_vis_default')||{});const on=k=>vis[k]!==false;
   const same=document.getElementById('same'),p=same&&!same.checked?'i':'k';
   const inst=Object.assign({},store.get('aep_installateur')||{});{const lg=window.AEP_doc&&window.AEP_doc.logo?window.AEP_doc.logo():undefined;if(lg!==undefined)inst.logo=lg}const d=dv('p_datum');
@@ -1872,7 +1875,7 @@ const ptTop=k=>k.punten.length?ptOff(k)[k.punten.length-1]:0;
 /* afdrukblad: A4 liggend, 1400 × 990 eenheden; zelfde maat als de lijstpagina's van het dossier.
    bladkader: exact 3 mm van de rand van het vel, aan alle zijden (297 mm → 3 mm = 14,14 eenheden). */
 const FM=1400/297*3;
-const PG={W:1400,H:990,tbw:640,m:FM+18,tbTop:990-84-FM,smax:1.15};
+const PG={W:1400,H:990,tbw:640*TBK,tbh:84*TBK,m:FM+18,tbTop:990-84*TBK-FM,smax:1.15,sman:1.15*1.4};
 window.AEP_FM=()=>FM;
 const pageMode=()=>sch.pageMode||(sch.autoPages===false?'manual':'auto');
 function itemW(it){const d=TYPES[it.s],w=d&&d.w?d.w(it):SLOT;if((it.aantal||1)<2)return w;const E=symExt(it),lw=String(it.aantal).length*6+8;return Math.max(w,2*(E[2]+3+lw)+4)}
@@ -2153,8 +2156,8 @@ function draw(exp){preExt(sch);
     out.push(`<g data-sel="n:${i}" style="cursor:move"><g${r?` transform="rotate(${r} ${n.x} ${y})"`:''}>${on?`<rect x="${n.x-4}" y="${y-fs-2}" width="${w+8}" height="${hh}" fill="#DBEAFE" stroke="#2563EB" stroke-dasharray="4 3"/>`:''}${L.map((l,k)=>T(n.x,y+k*lh,l,{fs,c:n.c||'#111',w:n.b?700:400})).join('')}<rect x="${n.x-4}" y="${y-fs-2}" width="${w+8}" height="${hh}" fill="#000" fill-opacity="0" stroke="none"/>${on?`<line x1="${n.x+w/2}" y1="${y-fs-2}" x2="${n.x+w/2}" y2="${y-fs-20}" stroke="#2563EB" stroke-width="1.2"/><circle data-nrot="${i}" cx="${n.x+w/2}" cy="${y-fs-24}" r="5.5" fill="#fff" stroke="#2563EB" stroke-width="2" style="cursor:grab"><title>Sleep om te draaien (Shift = vrij, anders per 5°)</title></circle><circle cx="${n.x}" cy="${y}" r="2" fill="#2563EB"/>`:''}</g></g>`)});
   }
   /* pagina's bepalen: elk blad is een A-formaat liggend (1400 x 990), het schema wordt geschaald zodat het blad goed gevuld is */
-  const tbw=640,H0=barY+110,mode=pageMode(),cy0=8;
-  const sH=Math.min((PG.tbTop-14-PG.m)/(barY-cy0),(PG.H-2*PG.m)/(H0-cy0),PG.smax),cap=(PG.W-2*PG.m)/sH;
+  const tbw=PG.tbw,H0=barY+110,mode=pageMode(),cy0=8;
+  const sHF=Math.min((PG.tbTop-14-PG.m)/(barY-cy0),(PG.H-2*PG.m)/(H0-cy0)),sH=Math.min(sHF,PG.smax),cap=(PG.W-2*PG.m)/sH;
   /* nooit een nieuwe pagina midden in de DC-zijde van een toestel in de voeding (omvormer, UPS…) */
   /* ook niet in de voeding van een sectie (kabel, teller, toestellen) of door de naam van een sectie */
   {const NB=[];G.forEach((o,gi)=>{const g=sch.groups[gi];if(!isR(gi)&&nV(g))NB.push([o.rx,o.rx+Math.max(...g.vias.map(viaW))+12])});SECS.forEach(S=>NB.push([S.ri?S.sep:-1e9,Math.max(S.jx+48,S.lblR)]));
@@ -2170,10 +2173,13 @@ function draw(exp){preExt(sch);
   if(!exp){COLS=cols.map(c=>({key:c.grp!=null?'g:'+c.grp:'k:'+c.gi+':'+c.ki,x0:c.x0}));BRKX=new Set(pages.slice(1).map(p=>p[0]))}
   /* scheiding tussen twee secties (niet op een paginagrens: daar scheidt het blad zelf) */
   SECS.forEach(S=>{if(S.ri&&!(exp&&pages.some(p=>Math.abs(p[0]-S.sep)<1||Math.abs(p[1]-S.sep)<1)))out.push(`<path d="M${S.sep} 40V${barY+104}" stroke="#8b95a1" stroke-width="1" stroke-dasharray="2 6" fill="none"/>`)});
-  const scales=pages.map(p=>Math.min(sH,(PG.W-2*PG.m)/(p[1]-p[0])));
+  /* automatisch: hoogstens smax; zelf verdeeld: zo groot als het drukste blad toelaat (hoogstens 1,4 keer smax), alle bladen even groot */
+  let scales=pages.map(p=>Math.min(mode==='manual'?Math.min(sHF,PG.sman):sH,(PG.W-2*PG.m)/(p[1]-p[0])));
+  if(mode==='manual'){const u=Math.min(...scales);scales=scales.map(()=>u)}
   /* afdruk: staat de voeding van een sectie onder de titelhoek, dan komt de hoofdrail hoger zodat de voeding boven de titelhoek blijft */
   const tbX0=PG.W-PG.tbw-FM,tbc=pages.map((p,i)=>SECS.some(S=>{const a=Math.max(p[0],S.rail0-12),b=Math.min(p[1],Math.max(S.jx+48,S.lblR));return b>a&&PG.m+(b-p[0])*scales[i]>tbX0-6}));
   tbc.forEach((f,i)=>{if(f)scales[i]=Math.min(scales[i],(PG.tbTop-6-PG.m)/(H0-cy0))});
+  if(mode==='manual'){const u=Math.min(...scales);scales.forEach((_,i)=>scales[i]=u)}
   /* titelhoek: een pagina die (vooral) bij een sectie met een naam hoort, krijgt die naam als naam van het verdeelbord */
   /* titelhoek: bij meerdere borden toont elk blad de borden die erop staan (zelf gekozen naam of Verdeelbord 2…) */
   TB_NETMAP={};const pbord=pages.map(p=>{if(SECS.length<2)return undefined;const L=[],RR=[];SECS.forEach((S,i)=>{const a=S.ri?S.sep:-1e9,b=i<SECS.length-1?SECS[i+1].sep:1e9,ov=Math.min(b,p[1])-Math.max(a,p[0]);
@@ -2187,9 +2193,9 @@ function draw(exp){preExt(sch);
   const lastP=pages[pages.length-1],Wpg=lastP[0]+(PG.W-2*PG.m)/scales[pages.length-1]+PG.m/scales[pages.length-1];
   const Wn=Math.max(x+30,tbw+340,980,exp?0:Wpg,!exp&&tool?x+150:0),W=exp?Math.max(x+30,tbw+340,980):Math.max(Wn,fillW);
   const TF=exp?[1]:pages.map((p,i)=>{const span=(i===pages.length-1?W:p[1])-p[0];return Math.max(.3,Math.min(1/scales[i],(span-12)/tbw))});
-  const Hn=H0+84*Math.max(...TF)+6,H=exp?Hn:Math.max(Hn,fillH),dy=H-Hn;if(!exp){LASTDY=dy;LASTBAR=barY}
+  const Hn=H0+PG.tbh*Math.max(...TF)+6,H=exp?Hn:Math.max(Hn,fillH),dy=H-Hn;if(!exp){LASTDY=dy;LASTBAR=barY}
   /* op het scherm krijgt elke pagina haar eigen titelhoek rechtsonder, zodat een titelhoek nooit over een paginagrens loopt */
-  const tb=exp?titleBlock(W-tbw-FM,H-84-FM,tbw,1,pages.length,0,pbord[0]):{s:pages.map((p,i)=>{const f=TF[i],end=i===pages.length-1?W:p[1];return `<g transform="translate(${(end-tbw*f-6).toFixed(1)} ${(H-84*f-6).toFixed(1)}) scale(${f.toFixed(4)})">${titleBlock(0,0,tbw,i+1,pages.length,0,pbord[i],true).s}</g>`}).join('')};
+  const tb=exp?titleBlock(W-tbw-FM,H-PG.tbh-FM,tbw,1,pages.length,0,pbord[0]):{s:pages.map((p,i)=>{const f=TF[i],end=i===pages.length-1?W:p[1];return `<g transform="translate(${(end-tbw*f-6).toFixed(1)} ${(H-PG.tbh*f-6).toFixed(1)}) scale(${f.toFixed(4)})">${titleBlock(0,0,tbw,i+1,pages.length,0,pbord[i],true).s}</g>`}).join('')};
   const bg=`<rect x="0" y="0" width="${W}" height="${H}" fill="#fff"/>`;
 
   const frame=exp?`<rect x="${FM}" y="${FM}" width="${W-2*FM}" height="${H-2*FM}" fill="none" stroke="#111" stroke-width="1.2"/>`:`<rect x="6" y="6" width="${W-12}" height="${H-12}" fill="none" stroke="#111" stroke-width="1.5"/>`;
@@ -2201,7 +2207,7 @@ function draw(exp){preExt(sch);
 function contentRight(inner){try{const NS='http://www.w3.org/2000/svg',m=document.createElementNS(NS,'svg');m.setAttribute('class','no-i18n');m.setAttribute('style','position:absolute;left:-99999px;top:0;width:10px;height:10px;visibility:hidden');
   VS.svg(m,'<g>'+inner+'</g>');document.body.appendChild(m);const bb=m.firstChild.getBBox();m.remove();return bb.width?bb.x+bb.width:null}catch(e){return null}}
 let PBL=[];function pageBuilders(){const d=draw(true),pw=PG.W,H=PG.H;PBL=(d.pbord||[]).map(x=>typeof x==='string'?x:'');
-  {const r=contentRight(d.inner),L=d.pages.length-1;if(r!=null&&L>=0&&r+14>d.pages[L][1]){d.pages[L]=[d.pages[L][0],r+14];d.scales[L]=Math.min(d.scales[L],(PG.W-2*PG.m)/(r+14-d.pages[L][0]))}}
+  {const r=contentRight(d.inner),L=d.pages.length-1;if(r!=null&&L>=0&&r+14>d.pages[L][1]){d.pages[L]=[d.pages[L][0],r+14];d.scales[L]=Math.min(d.scales[L],(PG.W-2*PG.m)/(r+14-d.pages[L][0]));if(pageMode()==='manual'){const u=Math.min(...d.scales);d.scales=d.scales.map(()=>u)}}}
   return d.pages.map((p,i)=>(pg,np)=>{const s=d.scales[i],yRail=d.tbc[i]?Math.min(PG.tbTop-6-(d.H0-d.barY)*s,H-PG.m-(d.H0-d.barY)*s):Math.min(PG.tbTop-14,H-PG.m-(d.H0-d.barY)*s),tx=PG.m-p[0]*s,ty=yRail-d.barY*s;
     const tb=titleBlock(pw-PG.tbw-FM,PG.tbTop,PG.tbw,pg,np,0,d.pbord[i]);
     const body=`<rect x="0" y="0" width="${pw}" height="${H}" fill="#fff"/><defs><clipPath id="pc${i}"><rect x="${p[0]}" y="-2000" width="${p[1]-p[0]}" height="${d.H0+2000}"/></clipPath></defs>
@@ -3099,7 +3105,7 @@ const GS=100;
 let vbKeep=false,VB=[0,0,30000,20000],plan=null,cur=0,tool='select',zoom=1,grid=true,snapG=true,snapW=true,sel=-1,msel=[],mq=null,undo=[],redo=[],draft=null,rot=0,clipEl=null,flip=0,lastP=null,cal=null,spCat='plan',kr=[],drag=null,dragSym=null,flEdit=-1;
 const EMPTY=()=>({pages:[{name:(window.AEP_tr?window.AEP_tr('Gelijkvloers'):'Gelijkvloers'),els:[]}],wallD:100});
 /* afdrukblad (zelfde maat als de andere bladen van het dossier): het grondplan wordt passend op het A4-blad geschaald */
-const PGW=1400,PGH=990,TBH=84,TBW=640;const FM=window.AEP_FM?window.AEP_FM():14.14,TBTOP=PGH-TBH-FM,PIM=FM+18;
+const PGW=1400,PGH=990,TBH=(window.AEP_TB||{h:84}).h,TBW=(window.AEP_TB||{w:640}).w;const FM=window.AEP_FM?window.AEP_FM():14.14,TBTOP=PGH-TBH-FM,PIM=FM+18;
 /* schaal: het blad is A4 liggend (297 mm = PGW). 1:N geeft PGW/(297·N) blad-eenheden per mm. Automatisch nooit groter dan 1:50, zodat een kleine tekening niet opgeblazen wordt. */
 const SCALES=[20,25,50,60,75,100,150,200],scS=n=>PGW/(297*n),AUTOMAX=50;
 /* automatisch: de grootste standaardschaal (1:50, 1:60, 1:75, 1:100 …) waarbij alles past; past zelfs 1:200 niet, dan zoals vroeger */
@@ -4328,7 +4334,7 @@ let prevT=null;const live=()=>{try{read()}catch(e){console.error(e)}clearTimeout
 $('pr_form').addEventListener('click',e=>{if(e.target.closest('label,input'))setTimeout(live,30)});
 
 /* ---------- lijstpagina's (zelfde blad en titelblok als de schema's) ---------- */
-const W=1400,H=990,TBW=640,TH=84;const FM=window.AEP_FM?window.AEP_FM():14.14,X0=FM+18,X1=W-FM-18;
+const W=1400,H=990,TBW=(window.AEP_TB||{w:640}).w,TH=(window.AEP_TB||{h:84}).h;const FM=window.AEP_FM?window.AEP_FM():14.14,X0=FM+18,X1=W-FM-18;
 const T=(x,y,s,fs,w,c,a)=>`<text x="${x}" y="${y}" font-size="${fs}" font-family="Barlow,Arial,sans-serif"${w?` font-weight="${w}"`:''} fill="${c||'#111'}"${a?` text-anchor="${a}"`:''}>${esc(s)}</text>`;
 function fit(s,n){s=String(s||'');return s.length>n?s.slice(0,n-1)+'…':s}
 function tablePages(title,cols,rows,rowH,cellFn){

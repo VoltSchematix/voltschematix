@@ -24,6 +24,10 @@
 - Netspanning **Monofasig 230 V (1P+N)** erbij (titelhoek "230V + N ~ 50Hz"), ook voor een extra bord.
 - Een uitgevinkt **Net** of **Aarding** bij *Tonen op titelhoek* komt nu ook echt niet meer op de afdruk (ook niet in de kop per bord van de lijst met kringen).
 
+**Afdruk**
+- De **titelhoek** is op elk blad 35% groter en daardoor beter leesbaar.
+- Heb je de bladen van het eendraadschema **zelf verdeeld**, dan wordt het schema zo groot als het drukste blad toelaat (tot 1,4 keer de gewone grootte); alle bladen blijven even groot. Minder kringen per blad = groter schema.
+
 **Situatieplan**
 - Een **foto of PDF** op het tekenvlak slepen voegt ze toe als achtergrond. Een **projectbestand** (.vsx of .json) op het programma slepen opent het (met dezelfde vraag als het huidige project nog niet opgeslagen is). Een ander bestand geeft een melding.
 - Bij het **openen** van een project wordt niets meer verschoven: trappen en symbolen blijven waar ze in het bestand staan. Tegen de muur kleven gebeurt alleen nog bij tekenen en verslepen.
@@ -53,6 +57,10 @@ Bestaande projecten openen zonder aanpassing. Wat er anders uitziet: de vernieuw
 - Tension **Monophasé 230 V (1P+N)** ajoutée (cartouche « 230V + N ~ 50Hz »), aussi pour un tableau supplémentaire.
 - **Réseau** ou **Mise à la terre** décoché sous *Afficher dans le cartouche* n'est réellement plus imprimé (ni dans l'en-tête par tableau de la liste des circuits).
 
+**Impression**
+- Le **cartouche** est 35 % plus grand sur chaque page, donc plus lisible.
+- Si vous avez **réparti vous-même** les pages du schéma unifilaire, le schéma devient aussi grand que le permet la page la plus chargée (jusqu'à 1,4 fois la taille normale) ; toutes les pages gardent la même taille. Moins de circuits par page = schéma plus grand.
+
 **Plan de situation**
 - Glisser une **photo ou un PDF** sur la zone de dessin l'ajoute comme arrière-plan. Glisser un **fichier de projet** (.vsx ou .json) sur le programme l'ouvre (avec la même question si le projet actuel n'est pas enregistré). Un autre fichier affiche un message.
 - À l'**ouverture** d'un projet, plus rien n'est déplacé : escaliers et symboles restent où ils sont dans le fichier. L'accrochage au mur se fait uniquement en dessinant et en déplaçant.
@@ -81,6 +89,10 @@ Les projets existants s'ouvrent sans adaptation. Ce qui change d'aspect : les sy
 **Project and title block**
 - Supply **Single-phase 230 V (1P+N)** added (title block "230V + N ~ 50Hz"), also for an extra board.
 - **Network** or **Earthing** unticked under *Show in title block* is now really left off the print (also in the per-board heading of the list of circuits).
+
+**Printing**
+- The **title block** is 35% larger on every page, so it is easier to read.
+- If you **split the pages** of the single-line diagram yourself, the diagram becomes as large as the busiest page allows (up to 1.4 times the normal size); all pages keep the same size. Fewer circuits per page = larger diagram.
 
 **Site plan**
 - Dragging a **photo or PDF** onto the drawing area adds it as background. Dragging a **project file** (.vsx or .json) onto the program opens it (with the same question if the current project is not saved). Any other file shows a message.

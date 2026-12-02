@@ -243,6 +243,7 @@ jobs:
           python desktop/tests/v1011_vis2.py index.html
           python desktop/tests/v1011_drop.py index.html
           python desktop/tests/v1011_mem.py index.html
+          python desktop/tests/v1011_afdruk.py index.html
       - name: Doorkijk op het situatieplan (enkel Windows-programma, enkel het tekenvlak)
         env:
           VS_BROWSER: ${{ matrix.browser }}
