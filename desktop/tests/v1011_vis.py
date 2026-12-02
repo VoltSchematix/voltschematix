@@ -34,6 +34,7 @@ with sync_playwright() as p:
         off=views();pv=PROBE[k]
         r={'k':k,'aan':[n for n,t in zip(('doc','scherm','afdruk'),on) if pv in t],'uit':[n for n,t in zip(('doc','scherm','afdruk'),off) if pv in t]}
         # adres van de installatie volgt het klantadres: alleen fout als het nog ergens staat terwijl beide uit zijn
+        if 'afdruk' not in r['aan']:bad+=1;r['FOUT_NIET_AFGEDRUKT']=1
         if [u for u in r['uit'] if not (k=='p_bord' and u=='scherm')] and k not in ('k_adr','i_adr'):bad+=1;r['FOUT']=1
         res.append(r);print(r,flush=True)
         V.click('#t-proj');V.wait_for_timeout(200);V.click('#v_'+k)

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-j0HWfo/pLOLSvTUV0IO4N69ZFT9iv9EioEoTN1QORuk=' 'sha256-MxGMplZbOc8EnX5wdy/P5+IYUBRO/dLYiL0RqxTnxf8=' 'sha256-XE/C+ZqoMPE8nP7U+zmhlO5bJIAS5zZCbFqj2A9F+X4=' 'sha256-k+hpC5uZLLXGgOpQheC1F/QMYxtvtUg7j7aBQxc4+zs=' 'sha256-yoPKR/J95GY2xs754G+2RFwY0o+/0K8SyQLFO2PvP3U=' 'sha256-KcwozC3ts+MLaXRmVKMABLRCdDKMXC63hIZrYTf+BoQ=' 'sha256-SoIfOWMwGYG37FzExZ8CZaytaIAA38YzIjdA1lp/tkY=' 'sha256-bspeGqPHb6sY1jTy/ly0lfYVDff67XB377HzPI7Z+lM=' 'sha256-qhj3oc3VPsADTZ78EPBy8ENcRAL3mx8aqms2eEyKX54=' 'sha256-QySUQNUjzJkaoIjn99hyOub42pJ8XvhJCqExvxm7Mnw=' 'sha256-0NAqfx3u/gf/HtBj/SEBIhU8quz/tJV2GdlAw6gcwD0=' 'sha256-BbfHABUlxLwO1HRQbCiWK6sSP1rs+f45dQ1tr0lixlk=' 'sha256-I+eEw8iltjchdh2uOvbtjz7so1lFO/vy3QJDe17xSvo=' 'sha256-We/5XLjP170r88mqFu4+ob1dkW+LN7aV3QWoW+hN8tQ=' 'sha256-5lUfzcMvCdaFOyxRJtGNAdlEfg2mGKQaEevu4PbCDVQ=' 'sha256-xKeCl5Z0S6OD+qgdsBTlJwol/1+zeLDzd6jUTMwKGmE=' 'sha256-heihdMaDVyPIg91LYscx1MsESppCcteWp0siZXDQIsI='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src data: blob: https://voltschematix.github.io/voltschematix/versie.txt; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><title>VoltSchematix</title></head><body>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-j0HWfo/pLOLSvTUV0IO4N69ZFT9iv9EioEoTN1QORuk=' 'sha256-xOQ+e5SKeOOXfEq8swRT2EeuPbSmz1XxNBRrFi3TEjg=' 'sha256-XE/C+ZqoMPE8nP7U+zmhlO5bJIAS5zZCbFqj2A9F+X4=' 'sha256-k+hpC5uZLLXGgOpQheC1F/QMYxtvtUg7j7aBQxc4+zs=' 'sha256-yoPKR/J95GY2xs754G+2RFwY0o+/0K8SyQLFO2PvP3U=' 'sha256-TWseFdG23t/FsQdBMrdB10p5QohPuftXCHYNb/VG+Xw=' 'sha256-SoIfOWMwGYG37FzExZ8CZaytaIAA38YzIjdA1lp/tkY=' 'sha256-bspeGqPHb6sY1jTy/ly0lfYVDff67XB377HzPI7Z+lM=' 'sha256-qhj3oc3VPsADTZ78EPBy8ENcRAL3mx8aqms2eEyKX54=' 'sha256-QySUQNUjzJkaoIjn99hyOub42pJ8XvhJCqExvxm7Mnw=' 'sha256-0NAqfx3u/gf/HtBj/SEBIhU8quz/tJV2GdlAw6gcwD0=' 'sha256-BbfHABUlxLwO1HRQbCiWK6sSP1rs+f45dQ1tr0lixlk=' 'sha256-I+eEw8iltjchdh2uOvbtjz7so1lFO/vy3QJDe17xSvo=' 'sha256-We/5XLjP170r88mqFu4+ob1dkW+LN7aV3QWoW+hN8tQ=' 'sha256-5lUfzcMvCdaFOyxRJtGNAdlEfg2mGKQaEevu4PbCDVQ=' 'sha256-xKeCl5Z0S6OD+qgdsBTlJwol/1+zeLDzd6jUTMwKGmE=' 'sha256-heihdMaDVyPIg91LYscx1MsESppCcteWp0siZXDQIsI='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src data: blob: https://voltschematix.github.io/voltschematix/versie.txt; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><title>VoltSchematix</title></head><body>
 <script>
 /* ===== gedeelde hulpfuncties voor alle onderdelen van het programma ===== */
 /* veilige HTML/SVG in de pagina zetten: alles wordt eerst in een inert sjabloon opgebouwd; scripts, frames, ingebedde objecten,
@@ -1813,11 +1813,11 @@ let TB_BORDS=[];
 const TBK=1.35;window.AEP_TB={w:640*TBK,h:84*TBK};
 function titleBlock(x,y,w,pg,np,title,bord,scr){const r=titleBlock0(0,0,w/TBK,pg,np,title,bord,scr);return {s:`<g transform="translate(${x} ${y}) scale(${TBK})">${r.s}</g>`,h:r.h*TBK}}
 function titleBlock0(x,y,w,pg,np,title,bord,scr){
-  const vis=Object.assign({},store.get('aep_vis_default')||{});const on=k=>vis[k]!==false;
+  const vis=Object.assign({},window.AEP_vis?window.AEP_vis():store.get('aep_vis_default')||{});const on=k=>vis[k]!==false;
   const same=document.getElementById('same'),p=same&&!same.checked?'i':'k';
   const inst=Object.assign({},store.get('aep_installateur')||{});{const lg=window.AEP_doc&&window.AEP_doc.logo?window.AEP_doc.logo():undefined;if(lg!==undefined)inst.logo=lg}const d=dv('p_datum');
   if(inst.logo&&!/^data:image\/(png|jpeg|jpg|gif|webp|bmp|svg\+xml);base64,[A-Za-z0-9+\/]+=*$/.test(inst.logo))inst.logo='';/* enkel een echte ingebedde afbeelding */
-  const a2=[on('n_firma')?dv('n_firma'):'',on('n_adr')?[dv('n_straat'),dv('n_nr')].filter(Boolean).join(' '):'',on('n_adr')?[dv('n_pc'),dv('n_gem')].filter(Boolean).join(' '):'',
+  const a2=[on('n_firma')?dv('n_firma'):'',on('n_contact')&&dv('n_contact')?dv('n_contact'):'',on('n_adr')?[dv('n_straat'),dv('n_nr')].filter(Boolean).join(' '):'',on('n_adr')?[dv('n_pc'),dv('n_gem')].filter(Boolean).join(' '):'',
     [on('n_tel')&&dv('n_tel')?'Tel. '+dv('n_tel'):'',on('n_gsm')&&dv('n_gsm')?'GSM '+dv('n_gsm'):''].filter(Boolean).join(' · '),[on('n_mail')?dv('n_mail'):'',on('n_ond')&&dv('n_ond')?dv('n_ond'):''].filter(Boolean).join(' · ')].filter(Boolean);
   /* niets van de installateur op het plan (alles uitgevinkt of leeg, geen logo): het vak valt weg en het eerste vak wordt breder */
   const hasI=a2.length>0||!!(inst.logo&&on('n_logo'));
@@ -1827,12 +1827,19 @@ function titleBlock0(x,y,w,pg,np,title,bord,scr){
   const h=84,tr=t=>window.AEP_tr?window.AEP_tr(t):t,logoOn=!!(inst.logo&&on('n_logo'));
   const a1=[on('k_naam')?dv('k_naam'):'',...(on('i_adr')?[[dv(p+'_straat'),dv(p+'_nr')].filter(Boolean).join(' ')+(dv(p+'_bus')?' bus '+dv(p+'_bus'):''),[dv(p+'_pc'),dv(p+'_gem')].filter(Boolean).join(' ')]:[])].filter(Boolean);
   if(on('p_ean')&&dv('p_ean'))a1.push('EAN '+dv('p_ean'));
-  const L1=a1.slice(0,4),L2=a2.slice(0,5);
+  {const kt=[on('k_tel')&&dv('k_tel')?'Tel. '+dv('k_tel'):'',on('k_gsm')&&dv('k_gsm')?'GSM '+dv('k_gsm'):''].filter(Boolean).join(' · '),
+     km=[on('k_mail')?dv('k_mail'):'',on('k_ond')&&dv('k_ond')?dv('k_ond'):''].filter(Boolean).join(' · ');if(kt)a1.push(kt);if(km)a1.push(km)}
+  /* controleorganisme: eigen vak als er iets van aangevinkt én ingevuld is */
+  const a4=[on('c_naam')?dv('c_naam'):'',on('c_adr')?[dv('c_straat'),dv('c_nr')].filter(Boolean).join(' '):'',on('c_adr')?[dv('c_pc'),dv('c_gem')].filter(Boolean).join(' '):'',
+    [on('c_tel')&&dv('c_tel')?'Tel. '+dv('c_tel'):'',on('c_mail')?dv('c_mail'):''].filter(Boolean).join(' · ')].filter(Boolean),hasC=a4.length>0;
+  const L1=a1.slice(0,6),L2=a2.slice(0,6),L4=a4.slice(0,5);
+  /* meer regels dan vroeger: dichter op elkaar en iets kleiner, zodat alles in het vak past (tot 4 of 5 regels zoals vroeger) */
+  const LS=(n,max,sp,fs)=>n<=max?[sp,fs]:n<=max+1?[Math.min(sp,10.6),Math.min(fs,9.2)]:[9.4,8.6];
   const po=store.get('aep_print')||{};
   const rest=[];
   if(on('p_datum')&&d)rest.push('Datum: '+d.split('-').reverse().join('/'));
   {const rv=window.AEP_rev?window.AEP_rev():dv('p_rev');if(on('p_rev')&&rv)rest.push('Versie: '+rv)}
-  {const nt=(typeof bord==='string'&&TB_NETMAP[bord])||(on('p_net')?spanning():'');if(nt)rest.push(nt)}
+  {const nt=(typeof bord==='string'&&TB_NETMAP[bord])||(()=>{const sp=on('p_net')?spanning():'',a=on('p_aard_sys')&&dv('p_aard_sys')?dv('p_aard_sys'):'';return sp?(a?sp+' · '+a:sp):(a?tr('Aarding')+': '+a:'')})();if(nt)rest.push(nt)}
   if(po.extra)rest.push(...String(po.extra).split('\n').filter(Boolean));
   /* naam van het verdeelbord op dit blad */
   let bn='';if(typeof bord==='string'){if(on('p_bord')&&bord)bn=bord}else if(bord!==false&&on('p_bord')&&dv('p_bord'))bn=dv('p_bord');
@@ -1841,29 +1848,34 @@ function titleBlock0(x,y,w,pg,np,title,bord,scr){
   /* nodige breedte per vak: tekst + inspringing + marge (zoals vroeger: 4 px rechts, installateur 8 px) */
   const N=[Math.max(M('Plaats van de elektrische installatie',10,700)+14,...L1.map(t=>M(t,10)+18)),
     hasI?Math.max(M('Installateur',10,700)+12,logoOn?98:0,...L2.map((t,i)=>M(t,9.5)+(logoOn&&i>2?106:22))):0,
-    Math.max(M(title||'Eendraadschema',11,700)+12,...rest.map(t=>M(t,9.5)+12))];
-  const C=hasI?[w*.46,w*.30,w*.24]:[w*.76,0,w*.24];
+    Math.max(M(title||'Eendraadschema',11,700)+12,...rest.map(t=>M(t,9.5)+12)),
+    hasC?Math.max(M('Controleorganisme',10,700)+12,...L4.map(t=>M(t,9.5)+22)):0];
+  const C=hasC?(hasI?[w*.34,w*.24,w*.22,w*.20]:[w*.52,0,w*.24,w*.24]):(hasI?[w*.46,w*.30,w*.24,0]:[w*.76,0,w*.24,0]);
   const take=(i,from)=>from.forEach(j=>{const tekort=N[i]-C[i],over=C[j]-N[j];if(tekort>0&&over>0){const m=Math.min(tekort,over);C[i]+=m;C[j]-=m}});
   /* eerst wat niet over meer regels kan (afgekapt zou worden), daarna de naam van het verdeelbord (die kan desnoods op een volgende regel) */
-  take(2,[1,0]);if(hasI)take(1,[0,2]);take(0,hasI?[1,2]:[2]);
-  N[2]=Math.max(N[2],...cands.map(b=>M(BP+b,9.5)+12));take(2,[1,0]);
-  const c1=C[0],c2=C[1],c3=C[2];let s='';
+  const oth=i=>[0,1,2,3].filter(j=>j!==i&&C[j]>0);
+  take(2,oth(2));if(hasI)take(1,oth(1));if(hasC)take(3,oth(3));take(0,oth(0));
+  N[2]=Math.max(N[2],...cands.map(b=>M(BP+b,9.5)+12));take(2,oth(2));
+  const c1=C[0],c2=C[1],c3=C[2],c4=C[3];let s='';
   /* tekst die echt niet past (gemeten): afkappen met … */
   const fit=(t,max,fs)=>{if(!t||M(t,fs)<=max)return t;let lo=0,hi=t.length;while(lo<hi){const m=(lo+hi+1)>>1;if(M(t.slice(0,m).trimEnd()+'…',fs)<=max)lo=m;else hi=m-1}return t.slice(0,lo).trimEnd()+'…'};
-  s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff" stroke="#111" stroke-width="1.5"/>`+P(hasI?`M${x+c1} ${y}V${y+h}M${x+c1+c2} ${y}V${y+h}`:`M${x+c1} ${y}V${y+h}`,'stroke-width="1"');
+  s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff" stroke="#111" stroke-width="1.5"/>`+P(`M${x+c1} ${y}V${y+h}`+(hasI?`M${x+c1+c2} ${y}V${y+h}`:'')+(hasC?`M${x+c1+c2+c4} ${y}V${y+h}`:''),'stroke-width="1"');
   const l1=[T(x+8,y+15,'Plaats van de elektrische installatie',{fs:10,w:700})];
-  L1.forEach((t,i)=>l1.push(T(x+14,y+29+i*12.5,fit(t,c1-18,10),{fs:10})));
+  {const [sp,fs]=LS(L1.length,4,12.5,10);L1.forEach((t,i)=>l1.push(T(x+14,y+29+i*sp,fit(t,c1-18,fs),{fs})))}
   const l2=hasI?[T(x+c1+8,y+15,'Installateur',{fs:10,w:700})]:[];
-  L2.forEach((t,i)=>l2.push(T(x+c1+14,y+28+i*11.5,fit(t,c2-(logoOn&&i>2?106:22),9.5),{fs:9.5})));
+  {const [sp,fs]=LS(L2.length,5,11.5,9.5);L2.forEach((t,i)=>l2.push(T(x+c1+14,y+28+i*sp,fit(t,c2-(logoOn&&i>2?106:22),fs),{fs})))}
+  const l4=hasC?[T(x+c1+c2+8,y+15,'Controleorganisme',{fs:10,w:700})]:[];
+  {const W4=[];L4.forEach(t=>{if(M(t,9.5)<=c4-22){W4.push(t);return}let l='';String(t).split(/\s+/).forEach(wd=>{const c=l?l+' '+wd:wd;if(l&&M(c,9.5)>c4-22){W4.push(l);l=wd}else l=c});if(l)W4.push(l)});
+    const L4w=W4.slice(0,5),[sp,fs]=LS(L4w.length,5,11.5,9.5);L4w.forEach((t,i)=>l4.push(T(x+c1+c2+14,y+28+i*sp,fit(t,c4-22,fs),{fs})))}
   if(logoOn)l2.push(`<image href="${scr?VS_blobUrl(inst.logo):inst.logo}" x="${x+c1+c2-92}" y="${y+h-37}" width="86" height="32" preserveAspectRatio="xMaxYMax meet"/>`);
-  const x3=x+c1+c2+8,PN=`p. ${pg||1}/${np||1}`;
+  const x3=x+c1+c2+c4+8,PN=`p. ${pg||1}/${np||1}`;
   /* paginanummer rechtsonder in het titelblok */
   const l3=[T(x3,y+15,title||'Eendraadschema',{fs:11,w:700}),T(x+w-8,y+h-8,PN,{fs:11,w:700,a:'end'})];
   /* naam van het verdeelbord: past ze niet op één regel, dan verder op de volgende (hoogstens 3 regels) */
   const bl=[];if(bn){const mx=c3-12;if(M(BP+bn,9.5)<=mx)bl.push(BP+bn);else{let l=BP.trim();String(bn).split(/\s+/).filter(Boolean).forEach(wd=>{const c=l+' '+wd;if(M(c,9.5)>mx){bl.push(l);l=wd}else l=c});bl.push(l);
     if(bl.length>3){bl[2]=bl.slice(2).join(' ');bl.length=3}}}
   [...bl,...rest].slice(0,5).forEach((t,i)=>l3.push(T(x3,y+28+i*10.8,fit(t,c3-12-(i===4?M(PN,11,700)+6:0),9.5),{fs:9.5})));
-  return {s:s+l1.join('')+l2.join('')+l3.join(''),h}}
+  return {s:s+l1.join('')+l2.join('')+l4.join('')+l3.join(''),h}}
 
 /* ================= tekenen ================= */
 const SLOT=46,PST=36,GAP=14,BRK=86+GAP,CAB=96,LIFT=48+GAP,SER=66;
@@ -2569,7 +2581,7 @@ const secV=(r,k)=>r?String(((sch.groups[r]&&sch.groups[r].sec)||{})[k]||''):'';
 const anyNet=k=>roots().some(r=>r&&secV(r,k));
 const netOfR=r=>secV(r,'net')||dv('p_net'),aardOfR=r=>secV(r,'aard')||dv('p_aard_sys');
 /* vinkjes van Tonen op titelhoek (Document): wat uitgevinkt is, komt nergens op de afdruk */
-const visOn=k=>{const v=store.get('aep_vis_default')||{};return v[k]!==false};
+const visOn=k=>{const v=window.AEP_vis?window.AEP_vis():store.get('aep_vis_default')||{};return v[k]!==false};
 function netText(RR){if(!anyNet('net')&&!anyNet('aard'))return '';const sn=visOn('p_net'),sa=visOn('p_aard_sys');if(!sn&&!sa)return '';const G=[];RR.forEach(r=>{const sp=sn?spanOf(netOfR(r)):'',a=sa?aardOfR(r):'';let e=G.find(x=>x.sp===sp);if(!e){e={sp,a:[]};G.push(e)}if(a&&!e.a.includes(a))e.a.push(a)});
   return G.map(e=>[e.sp,e.a.join('/')].filter(Boolean).join(' · ')).filter(Boolean).join(' / ')}
 function netSfx(gi){const r=rootOf(gi),p=[];if(anyNet('net')&&visOn('p_net'))p.push(spanOf(netOfR(r)));if(anyNet('aard')&&visOn('p_aard_sys')&&aardOfR(r))p.push(aardOfR(r));return p.length?' · '+p.join(' · '):''}
@@ -5646,6 +5658,7 @@ const GROUPS=[
   ['p_net','Net',()=>val('p_net'),1],['p_aard_sys','Aarding',()=>val('p_aard_sys'),1]]}
 ];
 let vis={};
+window.AEP_vis=()=>vis;
 window.AEP_docPreview=()=>render();
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='p_bord'&&document.getElementById('bord1_card')&&window.AEP_boards)try{window.AEP_boards()}catch(_){}});
 GROUPS.forEach(g=>g.items.forEach(([k,,,on])=>vis[k]=!!on));

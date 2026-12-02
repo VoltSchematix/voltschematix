@@ -26,6 +26,7 @@
 
 **Afdruk**
 - De **titelhoek** is op elk blad 35% groter en daardoor beter leesbaar.
+- Wat aangevinkt is bij *Tonen op titelhoek* en ingevuld is, staat nu ook echt op de afdruk: ondernemingsnr., tel., GSM en e-mail van de klant, de contactpersoon van de installateur, het controleorganisme (eigen vak) en het aardingsstelsel.
 - Heb je de bladen van het eendraadschema **zelf verdeeld**, dan wordt het schema zo groot als het drukste blad toelaat (tot 1,4 keer de gewone grootte); alle bladen blijven even groot. Minder kringen per blad = groter schema.
 
 **Situatieplan**
@@ -59,6 +60,7 @@ Bestaande projecten openen zonder aanpassing. Wat er anders uitziet: de vernieuw
 
 **Impression**
 - Le **cartouche** est 35 % plus grand sur chaque page, donc plus lisible.
+- Ce qui est coché sous *Afficher dans le cartouche* et rempli est maintenant réellement imprimé : n° d'entreprise, tél., GSM et e-mail du client, personne de contact de l'installateur, organisme de contrôle (case propre) et schéma de mise à la terre.
 - Si vous avez **réparti vous-même** les pages du schéma unifilaire, le schéma devient aussi grand que le permet la page la plus chargée (jusqu'à 1,4 fois la taille normale) ; toutes les pages gardent la même taille. Moins de circuits par page = schéma plus grand.
 
 **Plan de situation**
@@ -92,6 +94,7 @@ Les projets existants s'ouvrent sans adaptation. Ce qui change d'aspect : les sy
 
 **Printing**
 - The **title block** is 35% larger on every page, so it is easier to read.
+- What is ticked under *Show in title block* and filled in is now really printed: company number, phone, mobile and e-mail of the client, the installer's contact person, the inspection body (own box) and the earthing system.
 - If you **split the pages** of the single-line diagram yourself, the diagram becomes as large as the busiest page allows (up to 1.4 times the normal size); all pages keep the same size. Fewer circuits per page = larger diagram.
 
 **Site plan**
