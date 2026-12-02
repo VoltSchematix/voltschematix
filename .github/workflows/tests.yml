@@ -235,6 +235,14 @@ jobs:
         env:
           VS_BROWSER: ${{ matrix.browser }}
         run: python desktop/tests/fotos.py index.html
+      - name: Nieuw in 1.0.11 (vermogenschakelaar, titelhoek, slepen, geheugen; enkel Chromium)
+        if: matrix.browser == 'chromium'
+        run: |
+          python desktop/tests/v1011_vs.py index.html
+          python desktop/tests/v1011_vis.py index.html
+          python desktop/tests/v1011_vis2.py index.html
+          python desktop/tests/v1011_drop.py index.html
+          python desktop/tests/v1011_mem.py index.html
       - name: Doorkijk op het situatieplan (enkel Windows-programma, enkel het tekenvlak)
         env:
           VS_BROWSER: ${{ matrix.browser }}

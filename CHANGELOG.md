@@ -1,5 +1,94 @@
 # VoltSchematix – wat is nieuw · nouveautés · what's new
 
+## 1.0.11
+
+### Nederlands
+
+**Eendraadschema**
+- **Vermogenschakelaar** als nieuwe soort beveiliging: als hoofdbeveiliging van een bord, in de voeding, bij *Vóór dit bord* en bij een kring. Wisselen gaat met dezelfde knoppen als tussen automaat, differentieel en differentieelautomaat. Gegevens: polen, nominale stroom (ook boven 63 A), instelbare stroom Ir en onderbrekingsvermogen, elk met een oogje. Tekening: schakelaar met een klein vierkantje op het mes, tekst bv. "4P - 250A Ir 200A 25kA".
+- **Kortsluitvermogen** ook bij een differentieel en bij een automaat in de voeding van een bord (kadertje, zoals bij de kringen). Standaard verborgen; zet het oogje aan om het te tonen.
+- **Curve bij een differentieel** (bv. "4P - B 40A"), met een oogje, standaard verborgen.
+- **Vóór dit bord**: elk gegeven heeft nu een oogje (type, gevoeligheid, zekering, polen, curve). Wat verborgen is, staat ook niet in de lijst met kringen.
+- **Bord zonder eigen automaat of differentieel**: de voeding loopt onder de rail zoals bij een gewoon bord; de kringen beginnen links in plaats van na de hele voedingslijn.
+- **Lange kringnaam** staat altijd volledig op het schema (vroeger viel het einde stil weg).
+- De kringnaam staat niet meer over de **h** of de tekst van het bovenste punt.
+- Een **lange tekst boven een symbool** die over het symbool ervoor zou lopen, begint nu bij zijn eigen symbool en loopt naar rechts; de kring wordt indien nodig iets breder. Korte teksten blijven gecentreerd.
+- Symbolen volgens de gebruikelijke Belgische tekening: drukknop met dimmer, dimmer (relais), bewegingsdetector gericht, parlofoon, noodverlichting decentraal, veiligheidstransformator, verbreekcontact, camera (dome, in behuizing, beweegbaar), geluidsbron autonoom, overspannings- en bliksembeveiliging, trillingsdetector mechanisch, TL met centrale noodverlichting.
+- Nieuwe keuzes: stopcontact met **twee fasen** en nul, **relais algemeen** (leeg kader), **differentieel op een leiding**, kortsluitvermogen in een kadertje bij een automaat op een leiding.
+- Bij *Toestel* staan Boiler, Elektrische verwarming en Warmtepomp niet meer in de lijst: dat zijn eigen symbolen (oude projecten openen zoals vroeger).
+
+**Lijst met kringen**
+- Staat er geen differentieel boven een kring en is *Vóór dit bord* onbekend, dan staat er "–" in plaats van een veronderstelde "Δ300mA type A".
+
+**Project en titelhoek**
+- Netspanning **Monofasig 230 V (1P+N)** erbij (titelhoek "230V + N ~ 50Hz"), ook voor een extra bord.
+- Een uitgevinkt **Net** of **Aarding** bij *Tonen op titelhoek* komt nu ook echt niet meer op de afdruk (ook niet in de kop per bord van de lijst met kringen).
+
+**Situatieplan**
+- Een **foto of PDF** op het tekenvlak slepen voegt ze toe als achtergrond. Een **projectbestand** (.vsx of .json) op het programma slepen opent het (met dezelfde vraag als het huidige project nog niet opgeslagen is). Een ander bestand geeft een melding.
+- Bij het **openen** van een project wordt niets meer verschoven: trappen en symbolen blijven waar ze in het bestand staan. Tegen de muur kleven gebeurt alleen nog bij tekenen en verslepen.
+- **Zuiniger met geheugen** bij achtergrondfoto's: ongedaan maken houdt elke foto maar één keer bij, tekenen en zoomen gaan vlotter, het afdrukvoorbeeld wordt vrijgegeven als je Afdrukken verlaat en PDF maken gebruikt minder geheugen per bladzijde. Opslaan, afdruk en PDF bevatten de foto zoals vroeger.
+
+Bestaande projecten openen zonder aanpassing. Wat er anders uitziet: de vernieuwde symbolen, lange teksten boven een symbool, lange kringnamen en een bord zonder eigen beveiliging. Een vermogenschakelaar verschijnt in een oudere versie als gewone automaat.
+
+### Français
+
+**Schéma unifilaire**
+- **Disjoncteur de puissance** comme nouveau type de protection : protection principale d'un tableau, dans l'alimentation, sous *En amont de ce tableau* et sur un circuit. On change de type avec les mêmes boutons qu'entre disjoncteur, différentiel et disjoncteur différentiel. Données : pôles, courant nominal (aussi au-delà de 63 A), courant réglable Ir et pouvoir de coupure, chacun avec un œil. Dessin : interrupteur avec un petit carré sur le couteau, texte p. ex. « 4P - 250A Ir 200A 25kA ».
+- **Pouvoir de coupure** aussi pour un différentiel et pour un disjoncteur dans l'alimentation d'un tableau (petit cadre, comme pour les circuits). Masqué par défaut ; activez l'œil pour l'afficher.
+- **Courbe d'un différentiel** (p. ex. « 4P - B 40A »), avec un œil, masquée par défaut.
+- **En amont de ce tableau** : chaque donnée a maintenant un œil (type, sensibilité, calibre, pôles, courbe). Ce qui est masqué n'apparaît pas non plus dans la liste des circuits.
+- **Tableau sans disjoncteur ni différentiel propre** : l'alimentation passe sous le rail comme pour un tableau ordinaire ; les circuits commencent à gauche au lieu d'après toute la ligne d'alimentation.
+- Un **nom de circuit long** est toujours affiché en entier (avant, la fin disparaissait sans avertissement).
+- Le nom du circuit ne recouvre plus le **h** ni le texte du point supérieur.
+- Un **texte long au-dessus d'un symbole** qui chevaucherait le symbole précédent commence désormais à son propre symbole et va vers la droite ; le circuit s'élargit un peu si nécessaire. Les textes courts restent centrés.
+- Symboles selon le dessin belge habituel : bouton-poussoir avec variateur, variateur (relais), détecteur de mouvement dirigé, parlophone, éclairage de secours décentralisé, transformateur de sécurité, contact à ouverture, caméra (dôme, sous boîtier, orientable), source sonore autonome, protection contre les surtensions et la foudre, détecteur de vibrations mécanique, TL avec éclairage de secours centralisé.
+- Nouveaux choix : prise avec **deux phases** et neutre, **relais général** (cadre vide), **différentiel sur un câble**, pouvoir de coupure dans un cadre pour un disjoncteur sur câble.
+- Sous *Appareil*, Boiler, Chauffage électrique et Pompe à chaleur ne sont plus dans la liste : ce sont des symboles à part (les anciens projets s'ouvrent comme avant).
+
+**Liste des circuits**
+- S'il n'y a pas de différentiel au-dessus d'un circuit et que *En amont de ce tableau* est inconnu, la liste affiche « – » au lieu d'un « Δ300mA type A » supposé.
+
+**Projet et cartouche**
+- Tension **Monophasé 230 V (1P+N)** ajoutée (cartouche « 230V + N ~ 50Hz »), aussi pour un tableau supplémentaire.
+- **Réseau** ou **Mise à la terre** décoché sous *Afficher dans le cartouche* n'est réellement plus imprimé (ni dans l'en-tête par tableau de la liste des circuits).
+
+**Plan de situation**
+- Glisser une **photo ou un PDF** sur la zone de dessin l'ajoute comme arrière-plan. Glisser un **fichier de projet** (.vsx ou .json) sur le programme l'ouvre (avec la même question si le projet actuel n'est pas enregistré). Un autre fichier affiche un message.
+- À l'**ouverture** d'un projet, plus rien n'est déplacé : escaliers et symboles restent où ils sont dans le fichier. L'accrochage au mur se fait uniquement en dessinant et en déplaçant.
+- **Moins de mémoire** avec des photos de fond : l'annulation ne garde chaque photo qu'une seule fois, dessiner et zoomer est plus fluide, l'aperçu avant impression est libéré quand vous quittez Imprimer et la création du PDF utilise moins de mémoire par page. L'enregistrement, l'impression et le PDF contiennent la photo comme avant.
+
+Les projets existants s'ouvrent sans adaptation. Ce qui change d'aspect : les symboles renouvelés, les textes longs au-dessus d'un symbole, les noms de circuit longs et un tableau sans protection propre. Un disjoncteur de puissance apparaît comme disjoncteur ordinaire dans une version plus ancienne.
+
+### English
+
+**Single-line diagram**
+- **Power circuit breaker** as a new kind of protection: as main protection of a board, in the supply, under *Upstream of this board* and on a circuit. Switch with the same buttons as between circuit breaker, RCD and RCBO. Data: poles, rated current (also above 63 A), adjustable current Ir and breaking capacity, each with an eye. Drawing: switch with a small square on the blade, text e.g. "4P - 250A Ir 200A 25kA".
+- **Short-circuit capacity** also for an RCD and for a circuit breaker in the supply of a board (small box, as for circuits). Hidden by default; switch the eye on to show it.
+- **Curve of an RCD** (e.g. "4P - B 40A"), with an eye, hidden by default.
+- **Upstream of this board**: every value now has an eye (type, sensitivity, rating, poles, curve). What is hidden is also left out of the list of circuits.
+- **Board without its own breaker or RCD**: the supply runs under the rail like for an ordinary board; circuits start on the left instead of after the whole supply line.
+- A **long circuit name** is always shown in full (before, the end was silently dropped).
+- The circuit name no longer covers the **h** or the text of the top point.
+- A **long text above a symbol** that would run over the previous symbol now starts at its own symbol and runs to the right; the circuit gets slightly wider if needed. Short texts stay centred.
+- Symbols according to the usual Belgian drawing: push button with dimmer, dimmer (relay), directional motion detector, door phone, decentralised emergency lighting, safety transformer, break contact, camera (dome, in housing, movable), autonomous sound source, surge and lightning protection, mechanical vibration detector, fluorescent light with central emergency lighting.
+- New choices: socket with **two phases** and neutral, **general relay** (empty frame), **RCD on a cable**, short-circuit capacity in a box for a circuit breaker on a cable.
+- Under *Appliance*, Water heater, Electric heating and Heat pump are no longer in the list: they are symbols of their own (old projects open as before).
+
+**List of circuits**
+- If there is no RCD above a circuit and *Upstream of this board* is unknown, the list shows "–" instead of an assumed "Δ300mA type A".
+
+**Project and title block**
+- Supply **Single-phase 230 V (1P+N)** added (title block "230V + N ~ 50Hz"), also for an extra board.
+- **Network** or **Earthing** unticked under *Show in title block* is now really left off the print (also in the per-board heading of the list of circuits).
+
+**Site plan**
+- Dragging a **photo or PDF** onto the drawing area adds it as background. Dragging a **project file** (.vsx or .json) onto the program opens it (with the same question if the current project is not saved). Any other file shows a message.
+- **Opening** a project no longer moves anything: stairs and symbols stay where they are in the file. Sticking to walls only happens while drawing and dragging.
+- **Less memory** with background photos: undo keeps each photo only once, drawing and zooming are smoother, the print preview is released when you leave Print, and making a PDF uses less memory per page. Saving, printing and the PDF contain the photo as before.
+
+Existing projects open without changes. What looks different: the renewed symbols, long texts above a symbol, long circuit names and a board without its own protection. A power circuit breaker shows as an ordinary circuit breaker in an older version.
+
 ## 1.0.10
 
 ### Nederlands

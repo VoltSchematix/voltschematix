@@ -1,15 +1,15 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:9ad6ee13-7a59-442d-8bb9-020820f0fe99",
+  "serialNumber": "urn:uuid:a872b5f5-3b62-4aa1-9142-07d6cfb7f0f1",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-15T16:00:00Z",
+    "timestamp": "2026-12-02T11:00:47Z",
     "component": {
       "type": "application",
       "bom-ref": "voltschematix-web",
       "name": "VoltSchematix (webversie, index.html)",
-      "version": "1.0.10",
+      "version": "1.0.11",
       "licenses": [
         {
           "license": {
