@@ -93,6 +93,10 @@ with sync_playwright() as p:
     chk(V.evaluate("JSON.stringify(AEP_sch.get())")==k0,'4 ouder bestand: net wijzigen verandert niets aan het schema')
     opt=V.evaluate("[...document.getElementById('p_net').options].map(o=>o.value+'='+o.text)")
     chk('Driefasig 3N×400 V=Driefasig 3×400 V + N' in opt,'4 benaming 3×400 V + N, bewaarde waarde ongewijzigd')
+    for L,w in (('FR','Triphasé 3×400 V + N'),('EN','Three-phase 3×400 V + N')):
+        V.locator('button',has_text=L).first.click();V.wait_for_timeout(400)
+        o=V.evaluate("[...document.getElementById('p_net').options].map(o=>o.text)");chk(w in o,f'4 benaming in {L}: {o[-1]}')
+    V.locator('button',has_text='NL').first.click();V.wait_for_timeout(400)
     # ---------- 5: melding eendraadschema na Ongedaan ----------
     V.click('#t-eend');V.wait_for_timeout(400);V.evaluate("document.getElementById('ed_msg').textContent='test'")
     V.locator('#ed_undo').click() if not V.locator('#ed_undo').is_disabled() else V.evaluate("document.getElementById('ed_msg').textContent=''")
@@ -141,8 +145,8 @@ with sync_playwright() as p:
         V.mouse.click(sx,sy);V.wait_for_timeout(150);V.keyboard.press('Escape');return fp()['pages'][0]['els'][-1]
     e0=place(0,xm,yw+180,0);e1=place(0,xm+600,yw+180,2)
     chk(e0.get('ro',0)%360==0 and not e0.get('uro'),f'8d zonder draaien: volgt de muur zoals vroeger (rot {e0.get("rot")})')
-    want=180
-    chk(e1.get('uro')==1 and e1.get('rot',0)%360==want,f'8d twee keer gedraaid: stand {want}° blijft tegen de muur (rot {e1.get("rot")}, uro {e1.get("uro")})')
+    want=(e0.get('rot',0)+180)%360  # twee keer draaien vanaf de stand die je ziet (tegen de muur)
+    chk(e1.get('uro')==1 and e1.get('rot',0)%360==want,f'8d twee keer gedraaid vanaf de zichtbare stand: {want}° blijft tegen de muur (rot {e1.get("rot")}, uro {e1.get("uro")})')
     # verslepen naar een andere muur: stand blijft
     W2=[e for e in pg['els'] if abs(e['a'][0]-e['b'][0])<1 and abs(e['a'][1]-e['b'][1])>2000][0];xw=W2['a'][0];ym=(W2['a'][1]+W2['b'][1])/2
     V.locator('text=GRONDPLAN').filter(visible=True).first.click() if V.locator('text=GRONDPLAN').count() else None
@@ -158,6 +162,16 @@ with sync_playwright() as p:
         for x0,x1 in zip(P0['els'],P1['els']):
             if x0.get('type')=='sym' and (x0.get('x')!=x1.get('x') or x0.get('y')!=x1.get('y') or (x0.get('rot',0)%360)!=(x1.get('rot',0)%360)):d+=1
     chk(d==0,f'8d ouder bestand: geen symbool verschoven of gedraaid ({d})')
+    # ---------- nieuwe lijn: snel typen in naam en "gevoed vanuit" ----------
+    V.evaluate('AEP_doc.blank();AEP_sch.blank();AEP_plan.set(null)');V.wait_for_timeout(300);V.click('#t-eend');V.wait_for_timeout(500)
+    V.click('button[data-cat="bev"]');V.locator('.pal-it[data-pal="aut:0"]').click();V.wait_for_timeout(200)
+    V.locator('#p-eend svg g.cp.cpsec').first.click();V.wait_for_timeout(300)
+    def typ(ph,t):
+        f=V.locator(f'input[placeholder="{ph}"]').filter(visible=True).first;f.click();V.keyboard.press('Control+A');V.keyboard.type(t);V.keyboard.press('Tab')
+    typ('bv. Kast 2 – Tuinhuis','Bord 2');typ('bv. gevoed vanuit kring B','gevoed vanuit kring A');V.wait_for_timeout(300)
+    sc=V.evaluate("AEP_sch.get().groups[1].sec||{}")
+    chk(sc.get('naam')=='Bord 2' and sc.get('van')=='gevoed vanuit kring A',f'nieuwe lijn: snel getypte naam en "gevoed vanuit" blijven in hun eigen veld ({sc})')
+    V.keyboard.press('Escape')
     chk(not errs,f'geen scriptfouten {errs[:3]}')
     b.close()
 print(f'RESULTAAT {OK[0]} ok, {len(BAD)} fout');[print(' -',x) for x in BAD]
