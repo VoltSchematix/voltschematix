@@ -49,3 +49,4 @@ with sync_playwright() as p:
     h2=heap();print(f'   geheugen JS in Afdrukken: {h2:.0f} MB')
     print('fouten op de pagina:',errs);bad+=len(errs);br.close()
 print('RESULTAAT',bad,'fout')
+sys.exit(1 if bad else 0)

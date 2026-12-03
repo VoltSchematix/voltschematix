@@ -27,3 +27,4 @@ with sync_playwright() as p:
     ok(S[0]>a+0.05 and S[0]<=1.15*1.4+0.001,f'zelf verdeeld: groter dan automatisch, hoogstens 1,61 ({S[0]:.3f})')
     print('fouten op de pagina:',errs);bad+=len(errs);b.close()
 print('RESULTAAT',bad,'fout')
+sys.exit(1 if bad else 0)

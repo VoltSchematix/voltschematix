@@ -26,3 +26,4 @@ with sync_playwright() as p:
         print(f'net {net} aarding {aard}: net op afdruk {hasN}, aarding op afdruk {hasA}',''if ok else 'FOUT')
     print('fouten:',errs);b.close()
 print('RESULTAAT',bad,'fout')
+sys.exit(1 if bad else 0)

@@ -78,3 +78,4 @@ with sync_playwright() as p:
     for i,s in enumerate(srcs[:1]):open(OUT+f'_p{i+1}.svg','w').write(urllib.parse.unquote(s.split(',',1)[1]))
     print('fouten op de pagina:',errs);bad+=len(errs);b.close()
 print('RESULTAAT',bad,'fout')
+sys.exit(1 if bad else 0)

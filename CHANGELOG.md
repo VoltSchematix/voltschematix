@@ -33,6 +33,16 @@
 - Een **foto of PDF** op het tekenvlak slepen voegt ze toe als achtergrond. Een **projectbestand** (.vsx of .json) op het programma slepen opent het (met dezelfde vraag als het huidige project nog niet opgeslagen is). Een ander bestand geeft een melding.
 - Bij het **openen** van een project wordt niets meer verschoven: trappen en symbolen blijven waar ze in het bestand staan. Tegen de muur kleven gebeurt alleen nog bij tekenen en verslepen.
 - **Zuiniger met geheugen** bij achtergrondfoto's: ongedaan maken houdt elke foto maar één keer bij, tekenen en zoomen gaan vlotter, het afdrukvoorbeeld wordt vrijgegeven als je Afdrukken verlaat en PDF maken gebruikt minder geheugen per bladzijde. Opslaan, afdruk en PDF bevatten de foto zoals vroeger.
+- **Voorraad**: een symbool met meerdere exemplaren (bv. ×6) blijft gekozen tot ze allemaal liggen; de tegel telt af. Lange namen blijven binnen hun tegel (volledige naam als tip).
+- **Volgorde van de verdiepingen**: sleep een tab met de muis (op een tablet: eerst even ingedrukt houden), of gebruik *Naar links* / *Naar rechts* bij *Instellingen*. De afdruk volgt die volgorde.
+- Een symbool dat je **zelf draait** (ook al tijdens het plaatsen), houdt die stand tegen een muur, ook als je het naar een andere muur sleept. Symbolen die je nooit draaide, volgen de muur zoals vroeger.
+- Oude meldingen verdwijnen na Esc, Ongedaan, Opnieuw of een ander tabblad (ook in het eendraadschema).
+
+**Document**
+- Het voorbeeld van de titelhoek is nu de echte titelhoek, groot bovenaan; klik erop om te vergroten, in te zoomen (+/−, muiswiel, twee vingers) en te verschuiven.
+- Nieuw project: de polen van de hoofddifferentieel en het aantal aders van de voedingskabel volgen het gekozen net en aardingsstelsel, zolang je ze zelf nog niet veranderd hebt. Wat je zelf op het schema aanpast, wordt nooit overschreven. Het net heet nu "Driefasig 3×400 V + N".
+- Wat je zelf typt (omschrijvingen, namen van borden en verdiepingen, teksten) wordt nooit vertaald: in het Frans of Engels komt het op de afdruk zoals je het typte.
+- Titelhoek: "Verdeelbord:" in plaats van "Naam verdeelbord:".
 
 Bestaande projecten openen zonder aanpassing. Wat er anders uitziet: de vernieuwde symbolen, lange teksten boven een symbool, lange kringnamen en een bord zonder eigen beveiliging. Een vermogenschakelaar verschijnt in een oudere versie als gewone automaat.
 
@@ -67,6 +77,16 @@ Bestaande projecten openen zonder aanpassing. Wat er anders uitziet: de vernieuw
 - Glisser une **photo ou un PDF** sur la zone de dessin l'ajoute comme arrière-plan. Glisser un **fichier de projet** (.vsx ou .json) sur le programme l'ouvre (avec la même question si le projet actuel n'est pas enregistré). Un autre fichier affiche un message.
 - À l'**ouverture** d'un projet, plus rien n'est déplacé : escaliers et symboles restent où ils sont dans le fichier. L'accrochage au mur se fait uniquement en dessinant et en déplaçant.
 - **Moins de mémoire** avec des photos de fond : l'annulation ne garde chaque photo qu'une seule fois, dessiner et zoomer est plus fluide, l'aperçu avant impression est libéré quand vous quittez Imprimer et la création du PDF utilise moins de mémoire par page. L'enregistrement, l'impression et le PDF contiennent la photo comme avant.
+- **Stock** : un symbole en plusieurs exemplaires (p. ex. ×6) reste sélectionné jusqu'à ce qu'ils soient tous placés ; la vignette décompte. Les noms longs restent dans leur vignette (nom complet en info-bulle).
+- **Ordre des étages** : faites glisser un onglet avec la souris (sur tablette : maintenez d'abord le doigt), ou utilisez *Vers la gauche* / *Vers la droite* dans *Paramètres*. L'impression suit cet ordre.
+- Un symbole que vous **pivotez vous-même** (aussi pendant le placement) garde son orientation contre un mur, même si vous le glissez vers un autre mur. Les symboles jamais pivotés suivent le mur comme avant.
+- Les anciens messages disparaissent après Échap, Annuler, Rétablir ou un changement d'onglet (aussi dans le schéma unifilaire).
+
+**Document**
+- L'aperçu du cartouche est maintenant le vrai cartouche, en grand en haut ; cliquez dessus pour l'agrandir, zoomer (+/−, molette, deux doigts) et le déplacer.
+- Nouveau projet : les pôles du différentiel principal et le nombre de conducteurs du câble d'alimentation suivent le réseau et le schéma de liaison à la terre choisis, tant que vous ne les avez pas modifiés vous-même. Ce que vous modifiez sur le schéma n'est jamais écrasé. Le réseau triphasé s'affiche « 3×400 V + N ».
+- Ce que vous tapez vous-même (descriptions, noms de tableaux et d'étages, textes) n'est jamais traduit : il est imprimé tel que vous l'avez tapé.
+- Cartouche : « Tableau : » au lieu de « Nom du tableau : ».
 
 Les projets existants s'ouvrent sans adaptation. Ce qui change d'aspect : les symboles renouvelés, les textes longs au-dessus d'un symbole, les noms de circuit longs et un tableau sans protection propre. Un disjoncteur de puissance apparaît comme disjoncteur ordinaire dans une version plus ancienne.
 
@@ -101,6 +121,16 @@ Les projets existants s'ouvrent sans adaptation. Ce qui change d'aspect : les sy
 - Dragging a **photo or PDF** onto the drawing area adds it as background. Dragging a **project file** (.vsx or .json) onto the program opens it (with the same question if the current project is not saved). Any other file shows a message.
 - **Opening** a project no longer moves anything: stairs and symbols stay where they are in the file. Sticking to walls only happens while drawing and dragging.
 - **Less memory** with background photos: undo keeps each photo only once, drawing and zooming are smoother, the print preview is released when you leave Print, and making a PDF uses less memory per page. Saving, printing and the PDF contain the photo as before.
+- **Inventory**: a symbol with several copies (e.g. ×6) stays selected until they are all placed; the tile counts down. Long names stay inside their tile (full name as a tooltip).
+- **Order of the floors**: drag a tab with the mouse (on a tablet: press and hold first), or use *Move left* / *Move right* under *Settings*. The printout follows that order.
+- A symbol you **rotate yourself** (also while placing it) keeps that orientation against a wall, also when you drag it to another wall. Symbols you never rotated follow the wall as before.
+- Old messages disappear after Esc, Undo, Redo or switching tabs (also in the single-line diagram).
+
+**Document**
+- The title block preview is now the real title block, large at the top; click it to enlarge, zoom in (+/−, mouse wheel, two fingers) and pan.
+- New project: the poles of the main RCD and the number of cores of the supply cable follow the chosen network and earthing system, as long as you have not changed them yourself. What you change on the diagram is never overwritten. The three-phase network is shown as "3×400 V + N".
+- What you type yourself (descriptions, names of boards and floors, texts) is never translated: in French or English it is printed exactly as you typed it.
+- Title block: "Board:" instead of "Board name:".
 
 Existing projects open without changes. What looks different: the renewed symbols, long texts above a symbol, long circuit names and a board without its own protection. A power circuit breaker shows as an ordinary circuit breaker in an older version.
 

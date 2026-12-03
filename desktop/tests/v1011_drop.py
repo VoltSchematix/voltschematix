@@ -51,3 +51,4 @@ with sync_playwright() as p:
     ok(not dlg() or 'Niet-opgeslagen' not in dlg(),'projectbestand op het situatieplan: opent zonder vraag (niets gewijzigd)')
     print('fouten op de pagina:',errs);bad+=len(errs);br.close()
 print('RESULTAAT',bad,'fout')
+sys.exit(1 if bad else 0)

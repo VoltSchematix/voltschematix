@@ -43,3 +43,4 @@ with sync_playwright() as p:
     r={'k':'k_adr+i_adr','uit':[n for n,t in zip(('doc','scherm','afdruk'),off) if 'Kstraatx' in t]};print(r);bad+=bool(r['uit'])
     print('fouten op de pagina:',errs);b.close()
 print('RESULTAAT',len(res),'vinkjes,',bad,'fout')
+sys.exit(1 if bad else 0)
