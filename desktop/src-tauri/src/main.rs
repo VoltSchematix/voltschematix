@@ -230,10 +230,7 @@ fn main() {
         // het venster mag nooit naar een andere pagina gaan dan het programma zelf
         .plugin(
             tauri::plugin::Builder::<tauri::Wry>::new("vs-guard")
-                .on_navigation(|_webview, url| {
-                    url.host_str() == Some("tauri.localhost")
-                        || (url.scheme() == "tauri" && url.host_str() == Some("localhost"))
-                })
+                .on_navigation(|_webview, url| guard::nav_ok(url.scheme(), url.host_str()))
                 .build(),
         )
         .setup(|app| {

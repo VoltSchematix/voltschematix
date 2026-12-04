@@ -6,8 +6,10 @@
 #   1. test    – Rust-tests (toegangsregels, paden, veilig wegschrijven) en het echte programma bouwen
 #                en starten op een Mac: werkt het voor Apple-chip én Intel, is het ondertekend (ad hoc),
 #                opent een .vsx-bestand met een dubbelklik, start het zonder fouten.
-#   2. release – enkel als alle tests geslaagd zijn: het programma bouwen, bij Releases zetten,
-#                met SHA256SUMS-mac.txt en een SBOM (CycloneDX).
+#   2. build   – enkel als alle tests geslaagd zijn: het programma bouwen, met SHA256SUMS-mac.txt en een
+#                SBOM (CycloneDX). Deze job heeft enkel leesrechten.
+#   3. release – zet die bestanden bij Releases, met een bouwbewijs. Deze job heeft schrijfrechten,
+#                maar bouwt niets en voert geen code van onderdelen uit.
 #
 # Het programma is niet ondertekend met een betaald Apple-ontwikkelaarsaccount. De eerste keer openen
 # vraagt macOS daarom één keer om toestemming (zie de uitleg bij de release en in de README).
@@ -108,15 +110,13 @@ jobs:
         if: failure()
         run: cat "$RUNNER_TEMP/programma.log" 2>/dev/null | tail -n 80 || echo 'geen uitvoer'
 
-  release:
-    name: Programma bouwen en bij Releases zetten
+  build:
+    name: Programma bouwen (enkel leesrechten)
     needs: test
     runs-on: macos-15
     timeout-minutes: 60
     permissions:
-      contents: write
-      id-token: write       # enkel voor het bouwbewijs
-      attestations: write
+      contents: read
     steps:
       - name: Bestanden ophalen
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -138,74 +138,85 @@ jobs:
         working-directory: desktop
         run: npm ci --no-audit --no-fund
 
-      - name: Programma bouwen en bij Releases zetten
-        id: tauri
+      # zonder toegangssleutel: deze stap kan niets bij Releases zetten
+      - name: Programma bouwen
         uses: tauri-apps/tauri-action@1deb371b0cd8bd54025b384f1cd735e725c4060f # v1
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           projectPath: desktop
           tauriScript: npm run tauri
           args: --target universal-apple-darwin -- --locked
-          tagName: v__VERSION__
-          releaseName: VoltSchematix __VERSION__
-          releaseBody: |
-            **Windows:** download **VoltSchematix_…_x64-setup.exe** hieronder bij *Assets* en open het om te installeren.
-            Windows kan waarschuwen dat de uitgever onbekend is: klik dan op *Meer informatie* → *Toch uitvoeren*.
 
-            **Mac:** download **VoltSchematix_…_universal.dmg**, open het en sleep VoltSchematix naar de map *Programma's*.
-            De eerste keer vraagt macOS om toestemming: open het programma, klik op *Gereed*, ga naar *Systeeminstellingen* → *Privacy en beveiliging* en klik onderaan bij VoltSchematix op *Toch openen*. Daarna opent het gewoon.
+      - name: SBOM maken (lijst van alle onderdelen, CycloneDX)
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/uit"
+          cargo install cargo-cyclonedx --version 0.5.9 --locked
+          cargo cyclonedx --manifest-path desktop/src-tauri/Cargo.toml -f json --spec-version 1.5 --override-filename sbom-mac
+          F=$(ls desktop/src-tauri/sbom-mac*.json | head -n 1)
+          cp "$F" "$RUNNER_TEMP/uit/sbom-mac.cdx.json"
 
-            Projecten (.vsx en .json) zijn uitwisselbaar tussen Windows, Mac en de online versie: https://voltschematix.github.io/voltschematix/
+      - name: Controlecodes (SHA-256) maken
+        run: |
+          set -euo pipefail
+          cd desktop/src-tauri/target/universal-apple-darwin/release/bundle
+          DMGF=$(find . -type f -name '*.dmg' | head -n 1)
+          APPF=$(find . -type f -name '*.app.tar.gz' | head -n 1)
+          if [ -z "$DMGF" ]; then echo 'Geen installatiebestand gevonden'; exit 1; fi
+          DMG=$(basename "$DMGF" .dmg)
+          cp "$DMGF" "$RUNNER_TEMP/uit/"
+          # het .app.tar.gz-bestand krijgt bij de release de naam van het .dmg-bestand
+          if [ -n "$APPF" ]; then cp "$APPF" "$RUNNER_TEMP/uit/$DMG.app.tar.gz"; fi
+          cd "$RUNNER_TEMP/uit"
+          for f in *.dmg *.app.tar.gz; do
+            if [ -f "$f" ]; then printf '%s  %s\n' "$(shasum -a 256 "$f" | cut -d' ' -f1)" "$f"; fi
+          done > SHA256SUMS-mac.txt
+          cat SHA256SUMS-mac.txt
+          { echo '### SHA-256 (Mac)'; echo '```'; cat SHA256SUMS-mac.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
-            **Onderdelen (SBOM):** `sbom-windows.cdx.json`, `sbom-mac.cdx.json` (programma's) en `sbom-web.cdx.json` (ingebouwde bibliotheken), in CycloneDX-formaat.
+      - name: Bestanden doorgeven aan de releasejob
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: mac
+          path: ${{ runner.temp }}/uit/*
+          if-no-files-found: error
+          retention-days: 7
 
-            **Controle (optioneel):** bij *Assets* staan `SHA256SUMS.txt` (Windows) en `SHA256SUMS-mac.txt` (Mac).
-          releaseDraft: true
-          prerelease: false
+  release:
+    name: Bij Releases zetten (bouwt niets)
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      id-token: write       # enkel voor het bouwbewijs
+      attestations: write
+    steps:
+      - name: Bestanden ophalen (versienummer, tekst bij de release)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Gebouwde bestanden ophalen
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: mac
+          path: dist
 
       - name: Bouwbewijs maken (bewijst dat deze bestanden hier uit deze code gebouwd zijn)
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: |
-            desktop/src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg
-            desktop/src-tauri/target/universal-apple-darwin/release/bundle/macos/*.app.tar.gz
+            dist/*.dmg
+            dist/*.app.tar.gz
 
-      - name: SBOM maken (lijst van alle onderdelen, CycloneDX)
-        run: |
-          set -euo pipefail
-          cargo install cargo-cyclonedx --version 0.5.9 --locked
-          cargo cyclonedx --manifest-path desktop/src-tauri/Cargo.toml -f json --spec-version 1.5 --override-filename sbom-mac
-          F=$(ls desktop/src-tauri/sbom-mac*.json | head -n 1)
-          cp "$F" "$RUNNER_TEMP/sbom-mac.cdx.json"
-
-      - name: Controlecodes (SHA-256) maken en bij de release zetten
+      - name: Conceptrelease maken of aanvullen en de bestanden erbij zetten
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          RELEASE_ID: ${{ steps.tauri.outputs.releaseId }}
-        run: |
-          set -euo pipefail
-          cd desktop/src-tauri/target/universal-apple-darwin/release/bundle
-          FILES=$(find . -type f \( -name '*.dmg' -o -name '*.app.tar.gz' \))
-          if [ -z "$FILES" ]; then echo 'Geen installatiebestand gevonden'; exit 1; fi
-          # de namen in het controlebestand zijn de namen bij de release: het .app.tar.gz-bestand heet daar zoals het .dmg-bestand
-          DMG=$(basename "$(find . -type f -name '*.dmg' | head -n 1)" .dmg)
-          for f in $FILES; do
-            n=$(basename "$f"); case "$n" in *.app.tar.gz) n="$DMG.app.tar.gz";; esac
-            printf '%s  %s\n' "$(shasum -a 256 "$f" | cut -d' ' -f1)" "$n"
-          done > "$RUNNER_TEMP/SHA256SUMS-mac.txt"
-          cat "$RUNNER_TEMP/SHA256SUMS-mac.txt"
-          { echo '### SHA-256 (Mac)'; echo '```'; cat "$RUNNER_TEMP/SHA256SUMS-mac.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          for a in "SHA256SUMS-mac.txt:text/plain" "sbom-mac.cdx.json:application/json"; do
-            name=${a%%:*}; type=${a#*:}
-            curl -sS --fail -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" -H "Content-Type: $type" \
-              --data-binary @"$RUNNER_TEMP/$name" "https://uploads.github.com/repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID/assets?name=$name" > /dev/null
-          done
+        run: bash .github/release/upload.sh dist
 
       - name: Uitleg bij de release aanvullen met Mac (als de release al bestond)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          RELEASE_ID: ${{ steps.tauri.outputs.releaseId }}
         run: |
           set -euo pipefail
           BODY=$(gh api "repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID" --jq .body)

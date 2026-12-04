@@ -8,8 +8,12 @@ VoltSchematix includes the following third-party components, embedded in index.h
 
 2. PDF.js 6.2.108 (PDF als achtergrond / PDF comme fond / PDF as background)
    https://github.com/mozilla/pdf.js - Apache License 2.0 - Copyright Mozilla Foundation
-   legacy/build/pdf.min.mjs en pdf.worker.min.mjs; enkel de laatste export-regel aangepast zodat ze zonder
-   aparte worker in één bestand werken / seule la dernière ligne export adaptée / only the last export line adapted
+   legacy/build/pdf.min.mjs en pdf.worker.min.mjs; de laatste export-regel aangepast zodat ze in één bestand werken /
+   seule la dernière ligne export adaptée / only the last export line adapted.
+   Aangepast in pdf.worker.min.js (vanaf 1.0.11): twee veiligheidsgrenzen (geen stroom groter dan 256 MB uitgepakt,
+   hoogstens 1 miljoen tekenopdrachten per pagina) en import.meta.url vervangen door self.location.href /
+   modifié : deux limites de sécurité et import.meta.url remplacé / modified: two safety limits and import.meta.url replaced.
+   De controlecodes zijn die van de bestanden vóór die aanpassingen / checksums of the files before these changes.
    sha256 c4a7829796744ba383faa81db014e5270a25ff5fb378b0f377a8d44ccc0a1a61  pdf.min.js
    sha256 85e8a174c6835723c883dd4b62c731d4cb044a9a4272d796a74b226570d022c2  pdf.worker.min.js
 

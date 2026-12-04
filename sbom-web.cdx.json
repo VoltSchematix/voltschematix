@@ -68,7 +68,7 @@
       "bom-ref": "pkg:npm/pdfjs-dist@6.2.108",
       "name": "PDF.js (pdfjs-dist)",
       "version": "6.2.108",
-      "description": "PDF als achtergrond inlezen (legacy/build/pdf.min.mjs en pdf.worker.min.mjs; enkel de laatste export-regel vervangen door een toewijzing aan globalThis)",
+      "description": "PDF als achtergrond inlezen (legacy/build/pdf.min.mjs en pdf.worker.min.mjs; enkel de laatste export-regel vervangen door een toewijzing aan globalThis). Bij het bouwen worden in pdf.worker.min.js twee veiligheidsgrenzen toegevoegd (geen stroom groter dan 256 MB uitgepakt, hoogstens 1 miljoen tekenopdrachten per pagina) en wordt import.meta.url vervangen door self.location.href, zodat het als gewone worker draait. De hashes hieronder zijn die van de bestanden vóór die aanpassingen.",
       "licenses": [
         {
           "license": {

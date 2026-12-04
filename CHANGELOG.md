@@ -44,6 +44,13 @@
 - Wat je zelf typt (omschrijvingen, namen van borden en verdiepingen, teksten) wordt nooit vertaald: in het Frans of Engels komt het op de afdruk zoals je het typte.
 - Titelhoek: "Verdeelbord:" in plaats van "Naam verdeelbord:".
 
+**Veiligheid**
+- Een **PDF als achtergrond** wordt ingelezen in een apart onderdeel van de browser, zodat het scherm bruikbaar blijft. Een kwaadaardige PDF die het programma liet vastlopen (een klein bestand dat uitgepakt gigabytes bevat, of een afbeelding met valse afmetingen), geeft nu de melding dat de PDF te zwaar is.
+- Een **beschadigd projectbestand** wordt bij het openen geweigerd met een melding; het project dat openstaat, blijft ongewijzigd. Ook een beschadigde toestand in de browser laat het programma niet meer vastlopen: het start gewoon en zet die toestand opzij.
+- Onzichtbare **stuurtekens** worden uit teksten en bestandsnamen gehaald, zodat het maken van een PDF altijd lukt.
+- Programma voor Windows en Mac: het venster toont nog strikter enkel het programma zelf.
+- Op GitHub wordt het programma gebouwd zonder schrijfrechten; een aparte stap zet het bij Releases.
+
 Bestaande projecten openen zonder aanpassing. Wat er anders uitziet: de vernieuwde symbolen, lange teksten boven een symbool, lange kringnamen en een bord zonder eigen beveiliging. Een vermogenschakelaar verschijnt in een oudere versie als gewone automaat.
 
 ### Français
@@ -88,6 +95,13 @@ Bestaande projecten openen zonder aanpassing. Wat er anders uitziet: de vernieuw
 - Ce que vous tapez vous-même (descriptions, noms de tableaux et d'étages, textes) n'est jamais traduit : il est imprimé tel que vous l'avez tapé.
 - Cartouche : « Tableau : » au lieu de « Nom du tableau : ».
 
+**Sécurité**
+- Un **PDF en arrière-plan** est importé dans une partie séparée du navigateur, de sorte que l'écran reste utilisable. Un PDF malveillant qui bloquait le programme (un petit fichier contenant des gigaoctets une fois décompressé, ou une image aux dimensions falsifiées) affiche maintenant le message que le PDF est trop lourd.
+- Un **fichier de projet endommagé** est refusé à l'ouverture avec un message ; le projet ouvert reste inchangé. Un état endommagé dans le navigateur ne bloque plus le programme non plus : il démarre normalement et met cet état de côté.
+- Les **caractères de contrôle** invisibles sont retirés des textes et des noms de fichiers, de sorte que la création d'un PDF réussit toujours.
+- Programme pour Windows et Mac : la fenêtre n'affiche, de façon encore plus stricte, que le programme lui-même.
+- Sur GitHub, le programme est construit sans droits d'écriture ; une étape séparée le place dans Releases.
+
 Les projets existants s'ouvrent sans adaptation. Ce qui change d'aspect : les symboles renouvelés, les textes longs au-dessus d'un symbole, les noms de circuit longs et un tableau sans protection propre. Un disjoncteur de puissance apparaît comme disjoncteur ordinaire dans une version plus ancienne.
 
 ### English
@@ -131,6 +145,13 @@ Les projets existants s'ouvrent sans adaptation. Ce qui change d'aspect : les sy
 - New project: the poles of the main RCD and the number of cores of the supply cable follow the chosen network and earthing system, as long as you have not changed them yourself. What you change on the diagram is never overwritten. The three-phase network is shown as "3×400 V + N".
 - What you type yourself (descriptions, names of boards and floors, texts) is never translated: in French or English it is printed exactly as you typed it.
 - Title block: "Board:" instead of "Board name:".
+
+**Security**
+- A **PDF as background** is read in a separate part of the browser, so the screen stays usable. A malicious PDF that made the program hang (a small file that unpacks to gigabytes, or an image with fake dimensions) now shows the message that the PDF is too heavy.
+- A **damaged project file** is refused when opening, with a message; the project that is open stays unchanged. A damaged state in the browser no longer makes the program hang either: it starts normally and sets that state aside.
+- Invisible **control characters** are removed from texts and file names, so making a PDF always works.
+- Program for Windows and Mac: the window shows, even more strictly, only the program itself.
+- On GitHub the program is built without write permissions; a separate step puts it on Releases.
 
 Existing projects open without changes. What looks different: the renewed symbols, long texts above a symbol, long circuit names and a board without its own protection. A power circuit breaker shows as an ordinary circuit breaker in an older version.
 

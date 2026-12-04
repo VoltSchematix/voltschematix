@@ -12,9 +12,9 @@ Deze map bevat het programma voor Windows en voor Mac. Het gebruikt exact dezelf
   - **Programma voor Windows** → **Run workflow**
   - **Programma voor Mac** → **Run workflow** (één programma voor Macs met Apple-chip en met Intel)
 
-  Eerst worden alle tests uitgevoerd; pas als die slagen, wordt het programma gebouwd en bij **Releases**
-  gezet (dezelfde versie, dezelfde release), samen met controlecodes (`SHA256SUMS.txt`, `SHA256SUMS-mac.txt`)
-  en een SBOM.
+  Eerst worden alle tests uitgevoerd; pas als die slagen, wordt het programma gebouwd, samen met controlecodes
+  (`SHA256SUMS.txt`, `SHA256SUMS-mac.txt`) en een SBOM. Die bouwstap heeft enkel leesrechten. Een aparte stap,
+  die zelf niets bouwt, maakt het bouwbewijs en zet de bestanden bij **Releases** (dezelfde versie, dezelfde release).
 
 ## Veiligheid
 

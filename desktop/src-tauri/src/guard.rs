@@ -149,6 +149,16 @@ impl Allow {
     }
 }
 
+/// Naar welke adressen het venster mag gaan: enkel het programma zelf.
+/// Windows: http(s)://tauri.localhost, macOS: tauri://localhost. Ook het schema telt: een adres als
+/// file://tauri.localhost/… (een netwerkpad) of ftp://tauri.localhost wordt geweigerd.
+pub fn nav_ok(scheme: &str, host: Option<&str>) -> bool {
+    matches!(
+        (scheme, host),
+        ("http" | "https", Some("tauri.localhost")) | ("tauri", Some("localhost"))
+    )
+}
+
 /// Is dit pad een snelkoppeling (symbolische link of junction)?
 pub fn is_link(p: &Path) -> bool {
     fs::symlink_metadata(p)
@@ -279,6 +289,25 @@ mod tests {
         assert_eq!(fs::read(&f).unwrap(), b"nieuw");
         let _ = fs::remove_file(&target);
         let _ = fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn navigation() {
+        assert!(nav_ok("http", Some("tauri.localhost")));
+        assert!(nav_ok("https", Some("tauri.localhost")));
+        assert!(nav_ok("tauri", Some("localhost")));
+        // juiste naam, verkeerd schema
+        assert!(!nav_ok("file", Some("tauri.localhost")));
+        assert!(!nav_ok("ftp", Some("tauri.localhost")));
+        assert!(!nav_ok("tauri", Some("tauri.localhost")));
+        assert!(!nav_ok("http", Some("localhost")));
+        // andere adressen
+        assert!(!nav_ok("https", Some("evil.example")));
+        assert!(!nav_ok("https", Some("tauri.localhost.evil.example")));
+        assert!(!nav_ok("javascript", None));
+        assert!(!nav_ok("data", None));
+        assert!(!nav_ok("blob", None));
+        assert!(!nav_ok("about", None));
     }
 
     #[test]
