@@ -46,6 +46,7 @@
 
 **Veiligheid**
 - Een **PDF als achtergrond** wordt ingelezen in een apart onderdeel van de browser, zodat het scherm bruikbaar blijft. Een kwaadaardige PDF die het programma liet vastlopen (een klein bestand dat uitgepakt gigabytes bevat, of een afbeelding met valse afmetingen), geeft nu de melding dat de PDF te zwaar is.
+- Een **foto met onmogelijke afmetingen** (bv. een bestand dat beweert 65 535 × 65 535 pixels groot te zijn) wordt geweigerd met een melding, in plaats van "Foto inladen…" te laten staan. Een scan van een A0-plan op 300 dpi blijft gewoon mogelijk.
 - Een **beschadigd projectbestand** wordt bij het openen geweigerd met een melding; het project dat openstaat, blijft ongewijzigd. Ook een beschadigde toestand in de browser laat het programma niet meer vastlopen: het start gewoon en zet die toestand opzij.
 - Onzichtbare **stuurtekens** worden uit teksten en bestandsnamen gehaald, zodat het maken van een PDF altijd lukt.
 - Programma voor Windows en Mac: het venster toont nog strikter enkel het programma zelf.
@@ -97,6 +98,7 @@ Bestaande projecten openen zonder aanpassing. Wat er anders uitziet: de vernieuw
 
 **Sécurité**
 - Un **PDF en arrière-plan** est importé dans une partie séparée du navigateur, de sorte que l'écran reste utilisable. Un PDF malveillant qui bloquait le programme (un petit fichier contenant des gigaoctets une fois décompressé, ou une image aux dimensions falsifiées) affiche maintenant le message que le PDF est trop lourd.
+- Une **photo aux dimensions impossibles** (p. ex. un fichier qui prétend faire 65 535 × 65 535 pixels) est refusée avec un message, au lieu de laisser « Chargement de la photo… » affiché. Un scan d'un plan A0 à 300 dpi reste possible.
 - Un **fichier de projet endommagé** est refusé à l'ouverture avec un message ; le projet ouvert reste inchangé. Un état endommagé dans le navigateur ne bloque plus le programme non plus : il démarre normalement et met cet état de côté.
 - Les **caractères de contrôle** invisibles sont retirés des textes et des noms de fichiers, de sorte que la création d'un PDF réussit toujours.
 - Programme pour Windows et Mac : la fenêtre n'affiche, de façon encore plus stricte, que le programme lui-même.
@@ -148,6 +150,7 @@ Les projets existants s'ouvrent sans adaptation. Ce qui change d'aspect : les sy
 
 **Security**
 - A **PDF as background** is read in a separate part of the browser, so the screen stays usable. A malicious PDF that made the program hang (a small file that unpacks to gigabytes, or an image with fake dimensions) now shows the message that the PDF is too heavy.
+- A **photo with impossible dimensions** (e.g. a file that claims to be 65,535 × 65,535 pixels) is refused with a message, instead of leaving "Loading photo…" on screen. A scan of an A0 plan at 300 dpi still works.
 - A **damaged project file** is refused when opening, with a message; the project that is open stays unchanged. A damaged state in the browser no longer makes the program hang either: it starts normally and sets that state aside.
 - Invisible **control characters** are removed from texts and file names, so making a PDF always works.
 - Program for Windows and Mac: the window shows, even more strictly, only the program itself.
