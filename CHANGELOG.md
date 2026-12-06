@@ -51,6 +51,7 @@
 - Onzichtbare **stuurtekens** worden uit teksten en bestandsnamen gehaald, zodat het maken van een PDF altijd lukt.
 - Programma voor Windows en Mac: het venster toont nog strikter enkel het programma zelf.
 - Op GitHub wordt het programma gebouwd zonder schrijfrechten; een aparte stap zet het bij Releases.
+- Onderdeel `cookie` van het programma voor Windows en Mac bijgewerkt naar 0.18.3 (GitHub-waarschuwing; VoltSchematix gebruikt geen cookies en was niet getroffen).
 
 Bestaande projecten openen zonder aanpassing. Wat er anders uitziet: de vernieuwde symbolen, lange teksten boven een symbool, lange kringnamen en een bord zonder eigen beveiliging. Een vermogenschakelaar verschijnt in een oudere versie als gewone automaat.
 
@@ -103,6 +104,7 @@ Bestaande projecten openen zonder aanpassing. Wat er anders uitziet: de vernieuw
 - Les **caractères de contrôle** invisibles sont retirés des textes et des noms de fichiers, de sorte que la création d'un PDF réussit toujours.
 - Programme pour Windows et Mac : la fenêtre n'affiche, de façon encore plus stricte, que le programme lui-même.
 - Sur GitHub, le programme est construit sans droits d'écriture ; une étape séparée le place dans Releases.
+- Composant `cookie` du programme pour Windows et Mac mis à jour vers 0.18.3 (avertissement GitHub ; VoltSchematix n'utilise pas de cookies et n'était pas concerné).
 
 Les projets existants s'ouvrent sans adaptation. Ce qui change d'aspect : les symboles renouvelés, les textes longs au-dessus d'un symbole, les noms de circuit longs et un tableau sans protection propre. Un disjoncteur de puissance apparaît comme disjoncteur ordinaire dans une version plus ancienne.
 
@@ -155,6 +157,7 @@ Les projets existants s'ouvrent sans adaptation. Ce qui change d'aspect : les sy
 - Invisible **control characters** are removed from texts and file names, so making a PDF always works.
 - Program for Windows and Mac: the window shows, even more strictly, only the program itself.
 - On GitHub the program is built without write permissions; a separate step puts it on Releases.
+- Component `cookie` of the program for Windows and Mac updated to 0.18.3 (GitHub alert; VoltSchematix uses no cookies and was not affected).
 
 Existing projects open without changes. What looks different: the renewed symbols, long texts above a symbol, long circuit names and a board without its own protection. A power circuit breaker shows as an ordinary circuit breaker in an older version.
 
