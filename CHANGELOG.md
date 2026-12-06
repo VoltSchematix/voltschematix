@@ -23,6 +23,7 @@
 **Project en titelhoek**
 - Netspanning **Monofasig 230 V (1P+N)** erbij (titelhoek "230V + N ~ 50Hz"), ook voor een extra bord.
 - Een uitgevinkt **Net** of **Aarding** bij *Tonen op titelhoek* komt nu ook echt niet meer op de afdruk (ook niet in de kop per bord van de lijst met kringen).
+- Het **logo uit een geopend project** en oudere projectgegevens zonder invulveld blijven nu bewaard als je de pagina herlaadt of het programma opnieuw start. Voordien verdwenen ze dan, en ontbraken ze bij een volgende keer opslaan.
 
 **Afdruk**
 - De **titelhoek** is op elk blad 35% groter en daardoor beter leesbaar.
@@ -77,6 +78,7 @@ Bestaande projecten openen zonder aanpassing. Wat er anders uitziet: de vernieuw
 **Projet et cartouche**
 - Tension **Monophasé 230 V (1P+N)** ajoutée (cartouche « 230V + N ~ 50Hz »), aussi pour un tableau supplémentaire.
 - **Réseau** ou **Mise à la terre** décoché sous *Afficher dans le cartouche* n'est réellement plus imprimé (ni dans l'en-tête par tableau de la liste des circuits).
+- Le **logo d'un projet ouvert** et les anciennes données de projet sans champ sont maintenant conservés lorsque vous rechargez la page ou redémarrez le programme. Auparavant, ils disparaissaient et manquaient lors de l'enregistrement suivant.
 
 **Impression**
 - Le **cartouche** est 35 % plus grand sur chaque page, donc plus lisible.
@@ -131,6 +133,7 @@ Les projets existants s'ouvrent sans adaptation. Ce qui change d'aspect : les sy
 **Project and title block**
 - Supply **Single-phase 230 V (1P+N)** added (title block "230V + N ~ 50Hz"), also for an extra board.
 - **Network** or **Earthing** unticked under *Show in title block* is now really left off the print (also in the per-board heading of the list of circuits).
+- The **logo from an opened project** and older project data without a field are now kept when you reload the page or restart the program. Previously they disappeared and were missing the next time you saved.
 
 **Printing**
 - The **title block** is 35% larger on every page, so it is easier to read.
