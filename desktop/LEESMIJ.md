@@ -28,3 +28,6 @@ Deze map bevat het programma voor Windows en voor Mac. Het gebruikt exact dezelf
 - Projecten (`.vsx`) zijn gewone JSON-bestanden en volledig uitwisselbaar tussen Windows, Mac en de online versie (`.json`).
 - Het Mac-programma is ad hoc ondertekend, niet met een betaald Apple-ontwikkelaarsaccount. macOS vraagt daarom
   de eerste keer om toestemming (*Systeeminstellingen* → *Privacy en beveiliging* → *Toch openen*).
+- Het installatieprogramma voor Windows downloadt zelf niets en is niet gecomprimeerd (`webviewInstallMode: skip`,
+  `nsis.compression: none`), zodat virusscanners het minder vaak ten onrechte als verdacht aanduiden. Het programma
+  heeft WebView2 van Microsoft nodig; dat zit in Windows 11 en in een bijgewerkte Windows 10. Anders: [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2).

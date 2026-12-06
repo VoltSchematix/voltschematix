@@ -52,9 +52,10 @@
       }
     ],
     "windows": {
-      "webviewInstallMode": { "type": "downloadBootstrapper" },
+      "webviewInstallMode": { "type": "skip" },
       "nsis": {
         "installMode": "currentUser",
+        "compression": "none",
         "languages": ["Dutch", "French", "English"],
         "displayLanguageSelector": false,
         "installerIcon": "icons/icon.ico"
